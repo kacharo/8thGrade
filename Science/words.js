@@ -1,6 +1,6 @@
 /* Science word list. One entry per word: w = the word, say = how to say it, def = meaning, ex = a sentence that uses it.
    Add a line here and it shows up in the Word list on the Science page and in the exercises.
-   sets = which exercises use the word (mouse = Mouse Genetics, dna = DNA: The Code of Life, living = Living Things: Cells & Body Systems, taste = Inheritance: The Bitter-Taste Gene, rocks = Rock Layers & Fossils, worms = Earthworms, Ecosystems & Fair Tests, embryos = Embryos & Common Ancestry, oil = Oil & Natural Resources, moon = Moon Phases, heat = Thermal Energy & Kinetic Energy, repro = Sexual vs. Asexual Reproduction).
+   sets = which exercises use the word (mouse = Mouse Genetics, dna = DNA: The Code of Life, living = Living Things: Cells & Body Systems, taste = Inheritance: The Bitter-Taste Gene, rocks = Rock Layers & Fossils, worms = Earthworms, Ecosystems & Fair Tests, embryos = Embryos & Common Ancestry, oil = Oil & Natural Resources, moon = Moon Phases, heat = Thermal Energy & Kinetic Energy, repro = Sexual vs. Asexual Reproduction, horse = Horse Feet & Natural Selection).
    A word with no sets is used by every exercise.    parts = the word broken into pieces: [piece, "prefix" | "root" | "suffix" | "abbr" | "word", meaning]. Use " " between two words.
            Leave parts out for a word with no prefix or suffix. If parts is missing, the page guesses common ones by itself.
    start = a sentence starter for the "Write it" step. It should use the word.
@@ -729,7 +729,8 @@ window.WORDS=[
   "def": "The remains or traces of a living thing from long ago.",
   "ex": "We found a fish fossil in the rock.",
   "sets": [
-   "rocks"
+   "rocks",
+   "horse"
   ],
   "parts": [
    [
@@ -1105,7 +1106,8 @@ window.WORDS=[
   "def": "The slow change of living things over many generations.",
   "ex": "Similar embryos are evidence of evolution.",
   "sets": [
-   "embryos"
+   "embryos",
+   "horse"
   ],
   "parts": [
    [
@@ -1688,5 +1690,14 @@ window.WORDS=[
  {"w": "fragmentation", "say": "frag-men-TAY-shun", "def": "A piece breaks off and grows into a whole new living thing.", "ex": "A sea star arm can grow into a new sea star by fragmentation.", "parts": [["frag", "root", "break"], ["ment", "suffix", "a piece"], ["ation", "suffix", "the act of"]], "start": "Fragmentation happens when", "clues": ["sea star", "arm", "breaks off", "grows"], "sets": ["repro"]},
  {"w": "fertilization", "say": "fur-tuh-luh-ZAY-shun", "def": "When a sperm cell and an egg cell join.", "ex": "After fertilization, the egg can grow into a baby frog.", "parts": [["fertil", "root", "able to make life"], ["iz", "suffix", "to make"], ["ation", "suffix", "the act of"]], "start": "After fertilization, the egg", "clues": ["sperm", "egg", "join", "baby"], "sets": ["repro"]},
  {"w": "pollination", "say": "pol-uh-NAY-shun", "def": "When pollen moves to a flower so seeds can form.", "ex": "Bees help with pollination when they carry pollen from flower to flower.", "parts": [["pollin", "root", "pollen, fine flower dust"], ["ation", "suffix", "the act of"]], "start": "Bees help pollination by", "clues": ["bee", "flower", "pollen", "seeds"], "sets": ["repro"]},
- {"w": "variation", "say": "vair-ee-AY-shun", "def": "Differences among living things of the same kind.", "ex": "The puppies show variation in their fur color.", "parts": [["vari", "root", "change, different"], ["ation", "suffix", "the act of"]], "start": "There is variation in my family because", "clues": ["puppies", "fur color", "different", "same kind"], "sets": ["repro"]}
+ {"w": "variation", "say": "vair-ee-AY-shun", "def": "Differences among living things of the same kind.", "ex": "The puppies show variation in their fur color.", "parts": [["vari", "root", "change, different"], ["ation", "suffix", "the act of"]], "start": "There is variation in my family because", "clues": ["puppies", "fur color", "different", "same kind"], "sets": ["repro"]},
+ {"w": "adaptation", "clues": ["hoof", "run fast", "hard ground", "survive"], "say": "ad-ap-TAY-shun", "def": "A trait that helps a living thing survive in its environment.", "ex": "A strong hoof is an adaptation for running on hard ground.", "sets": ["horse"], "parts": [["adapt", "root", "to fit"], ["ation", "suffix", "the act of"]], "start": "One adaptation of a horse is"},
+ {"w": "natural selection", "clues": ["fast horse", "survives", "babies", "many years"], "say": "NACH-er-ul suh-LEK-shun", "def": "Living things with helpful traits survive and have more babies, so those traits become common.", "ex": "Natural selection made one-toed horses more common over time.", "sets": ["horse"], "parts": [["natur", "root", "nature, born"], ["al", "suffix", "having to do with"], " ", ["se", "prefix", "apart"], ["lect", "root", "choose"], ["ion", "suffix", "the act of"]], "start": "Natural selection happens when"},
+ {"w": "observation", "clues": ["see", "toes", "count", "picture"], "say": "ob-zer-VAY-shun", "def": "Information you get with your five senses.", "ex": "My observation is that the newest foot has only one toe.", "sets": ["horse"], "parts": [["ob", "prefix", "toward"], ["serv", "root", "watch"], ["ation", "suffix", "the act of"]], "start": "One observation I made is"},
+ {"w": "inference", "clues": ["I think", "because", "clue", "run fast"], "say": "IN-fer-ens", "def": "A conclusion you make from what you observe.", "ex": "My inference is that one strong toe helped horses run fast.", "sets": ["horse"], "parts": [["in", "prefix", "into"], ["fer", "root", "carry"], ["ence", "suffix", "the act of"]], "start": "My inference is that"},
+ {"w": "qualitative", "clues": ["brown", "thin", "color", "shape"], "say": "KWAH-lih-tay-tiv", "def": "Data that describes with words, like color or shape.", "ex": "“The bones are brown” is qualitative data.", "sets": ["horse"], "parts": [["qual", "root", "what kind"], ["itative", "suffix", "having to do with"]], "start": "Qualitative data tells"},
+ {"w": "quantitative", "clues": ["4 toes", "numbers", "count", "measure"], "say": "KWAN-tih-tay-tiv", "def": "Data with numbers, like counts or measurements.", "ex": "“The oldest foot has 4 toes” is quantitative data.", "sets": ["horse"], "parts": [["quant", "root", "how much"], ["itative", "suffix", "having to do with"]], "start": "Quantitative data uses"},
+ {"w": "hoof", "clues": ["horse", "one toe", "hard", "run"], "say": "HOOF", "def": "The hard covering on the foot of a horse.", "ex": "A horse runs on one big hoof.", "sets": ["horse"], "start": "A horse's hoof"},
+ {"w": "metacarpal", "clues": ["foot bone", "middle toe", "longer", "side toes"], "say": "met-uh-KAR-pul", "def": "A long bone in the hand or the front foot.", "ex": "The middle metacarpal got longer and stronger over time.", "sets": ["horse"], "parts": [["meta", "prefix", "after, beyond"], ["carp", "root", "wrist"], ["al", "suffix", "having to do with"]], "start": "The metacarpal bones"},
+ {"w": "environment", "clues": ["forest", "grassland", "weather", "wolves"], "say": "en-VY-run-ment", "def": "Everything around a living thing: land, weather, food and other animals.", "ex": "The horse's environment changed from forest to grassland.", "sets": ["horse"], "parts": [["en", "prefix", "in"], ["viron", "root", "circle around"], ["ment", "suffix", "the result of"]], "start": "In a grassland environment,"}
 ];
