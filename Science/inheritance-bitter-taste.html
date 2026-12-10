@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Inheritance: The Bitter-Taste Gene</title>
-<script src="../shared.js?v=20261126a" data-home="../index.html"></script>
+<script src="../shared.js?v=20261210a" data-home="../index.html"></script>
 <script src="../wordpics.js?v=20261120a"></script>
 <script src="../wordviz.js?v=20261125a"></script>
 <script src="words.js?v=20261125a"></script>
@@ -555,7 +555,7 @@ function buildReport(name,when){
   return L.join('\n')+'\n';
 }
 function saveFile(text,fname){
-  try{var bl=new Blob([text],{type:'text/plain'});var a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=fname;
+  try{var bl=new Blob([text],{type:/^\s*<!doctype html/i.test(text)?'text/html':'text/plain'});var a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=fname;
     document.body.appendChild(a);a.click();setTimeout(function(){try{URL.revokeObjectURL(a.href);}catch(e){}a.remove();},800);return true;}catch(e){return false;}
 }
 function done(){
@@ -568,8 +568,8 @@ function done(){
   $('#sub').onclick=function(){
     $('#sub').disabled=true;
     var when=new Date(),name=($('#nm').value||'').trim();
-    var report=buildReport(name,when);
-    var fname=C.file+'-answers_'+(name?name.replace(/[^A-Za-z0-9]+/g,'-')+'_':'')+stamp(when)+'.txt';
+    var report=W.reportHtml(buildReport(name,when));
+    var fname=C.file+'-answers_'+(name?name.replace(/[^A-Za-z0-9]+/g,'-')+'_':'')+stamp(when)+'.html';
     var rec={id:when.getTime(),when:when.toISOString(),name:name,pts:S.pts,max:S.max,pct:pct,file:fname,report:report,log:LOG.slice(),secs:TIMER.secs(),parts:TIMER.parts(),leaves:TIMER.leaves(),ghStatus:cfg?'pending':'none',subject:'Science',exercise:C.file,title:C.title,dir:W.dir('Science')};
     W.subs.add(rec);
     var prev=lsGet('ex_'+C.id,{best:0})||{best:0},best=prev.best||0,gain=Math.max(0,S.pts-best);
