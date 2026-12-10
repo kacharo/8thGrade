@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ch 11 Part 4: The Spread of Islam</title>
+<style>:root{--main:#1f7a5c;--dark:#11513c;--soft:#e6f4ee;--accent:#c98a12;--bg:#f4faf6}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Lexend","Atkinson Hyperlegible","Segoe UI",Verdana,Arial,sans-serif;background:var(--bg);color:#222;font-size:18px;line-height:1.55}
+.wrap{max-width:900px;margin:0 auto;padding:16px 14px 80px}
+header.top{background:linear-gradient(135deg,var(--main),var(--dark));color:#fff;border-radius:20px;padding:20px 22px;position:relative;overflow:hidden}
+header.top .big{font-size:64px;position:absolute;right:18px;top:8px;opacity:.9}
+header.top .kicker{margin-right:80px;font-size:14px;letter-spacing:.08em;text-transform:uppercase;opacity:.9}
+header.top h1{margin:4px 90px 6px 0;font-size:30px;line-height:1.2}
+header.top .pages{font-size:14px;opacity:.85}
+.namebar{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}
+.namebar label{flex:1;min-width:200px;background:#fff;border-radius:12px;padding:8px 12px;border:2px solid #e5e5e5;font-size:15px}
+.namebar input{border:none;border-bottom:2px dotted #aaa;font:inherit;width:70%;background:transparent}
+nav.parts{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px}
+nav.parts a{text-decoration:none;font-size:14px;padding:6px 11px;border-radius:999px;background:#fff;border:2px solid var(--main);color:var(--main);font-weight:600}
+nav.parts a.on{background:var(--main);color:#fff}
+.bigidea{background:#fff;border-left:8px solid var(--accent);border-radius:14px;padding:14px 16px;margin:14px 0;font-size:20px;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.bigidea b{color:var(--dark)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+button{font:inherit;cursor:pointer}
+.btn{border:none;border-radius:12px;padding:9px 14px;font-weight:700;background:var(--main);color:#fff;font-size:16px}
+.btn.ghost{background:#fff;color:var(--main);border:2px solid var(--main)}
+.btn.small{padding:5px 10px;font-size:14px}
+section.card{background:#fff;border-radius:18px;margin:20px 0;box-shadow:0 2px 10px rgba(0,0,0,.07);overflow:hidden;break-inside:avoid-page}
+section.card>h2{margin:0;color:#fff;font-size:21px;padding:11px 16px;display:flex;align-items:center;gap:10px}
+section.card>h2 .num{background:rgba(255,255,255,.25);border-radius:50%;width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;font-size:17px}
+section.card>h2 .hint{margin-left:auto;font-size:13px;font-weight:400;opacity:.95}
+.body{padding:14px 16px}
+.story{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.chunk{background:var(--soft);border-radius:14px;padding:12px 14px;position:relative}
+.chunk .ic{font-size:34px;line-height:1}
+.chunk h3{margin:4px 0 4px;font-size:18px;color:var(--dark)}
+.chunk p{margin:0;font-size:17px}
+.chunk b{background:#fff3b0;padding:0 3px;border-radius:4px}
+.say{position:absolute;right:8px;top:8px;border:none;background:#fff;border-radius:50%;width:36px;height:36px;font-size:18px;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.timeline{display:flex;gap:0;margin:16px 0 4px;overflow-x:auto;padding-bottom:6px}
+.tl{flex:1;min-width:120px;text-align:center;position:relative;padding-top:26px}
+.tl:before{content:"";position:absolute;top:11px;left:0;right:0;height:4px;background:var(--accent)}
+.tl:after{content:"";position:absolute;top:4px;left:50%;margin-left:-9px;width:18px;height:18px;border-radius:50%;background:var(--main);border:3px solid #fff;box-shadow:0 0 0 2px var(--main)}
+.tl .d{font-weight:800;color:var(--dark);font-size:15px}
+.tl .e{font-size:14px;padding:0 4px}
+.vocab{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.vcard{border:3px solid var(--soft);border-radius:16px;padding:12px;position:relative;background:linear-gradient(#fff,var(--soft))}
+.vcard .pic{font-size:54px;text-align:center;line-height:1.1}
+.vcard .w{font-size:26px;font-weight:800;text-align:center;color:var(--dark)}
+.vcard .pr{text-align:center;font-size:15px;color:#555}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:8px 0}
+.chip{border-radius:10px;padding:3px 9px;color:#fff;font-size:14px;text-align:center;line-height:1.25}
+.chip b{display:block;font-size:17px}
+.vcard .m{font-size:16px;margin:6px 0 4px}
+.vcard .ex{font-size:15px;font-style:italic;color:#444}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:14px;margin-bottom:10px}
+.legend span{padding:2px 9px;border-radius:8px;color:#fff}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:9px 0;border-bottom:1px dashed #ddd}
+.row:last-child{border-bottom:none}
+.row .t{font-weight:700;min-width:170px;flex:0 0 auto}
+.row .q{flex:1 1 300px}
+select{font:inherit;font-size:16px;padding:7px 8px;border-radius:10px;border:2px solid #bbb;background:#fff;max-width:100%}
+select.ok,.ok{border-color:#2b9348!important;background:#e9f7ee!important}
+select.bad,.bad{border-color:#d62828!important;background:#fdecec!important}
+.mark{font-size:20px;min-width:24px}
+.choices{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.choice{border:2px solid #ccc;background:#fff;border-radius:12px;padding:8px 13px;font-size:16px;text-align:left}
+.choice.ok{border-color:#2b9348;background:#e9f7ee}
+.choice.bad{border-color:#d62828;background:#fdecec}
+.choice:disabled{cursor:default;color:#222}
+.tf .choice{min-width:110px;font-weight:700;text-align:center}
+.why{font-size:15px;color:#2b5e3b;margin-top:6px;display:none}
+.why.show{display:block}
+.bank{display:flex;flex-wrap:wrap;gap:8px;background:#fffbea;border:2px dashed var(--accent);border-radius:12px;padding:10px;margin-bottom:10px}
+.bank span{background:#fff;border:2px solid var(--accent);border-radius:999px;padding:3px 12px;font-weight:700}
+.bank .used{opacity:.35;text-decoration:line-through}
+.blank-line{line-height:2.2}
+.check{margin-top:10px}
+.result{font-weight:700;margin-left:8px}
+textarea{width:100%;min-height:90px;font:inherit;font-size:17px;padding:10px;border-radius:12px;border:2px solid #ccc;background:repeating-linear-gradient(#fff,#fff 31px,#e8e8e8 32px)}
+.tip{font-size:14px;color:#666;margin:4px 0 10px}
+.fun{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.fact{background:linear-gradient(135deg,#fff7d6,#ffe9b8);border-radius:14px;padding:12px;font-size:16px}
+.fact .ic{font-size:36px}
+.score{background:linear-gradient(135deg,var(--main),var(--accent));color:#fff;border-radius:18px;padding:18px;text-align:center;margin:24px 0}
+.score .stars{font-size:40px;letter-spacing:4px}
+.score .pts{font-size:26px;font-weight:800}
+.feel{display:flex;justify-content:center;gap:10px;margin-top:10px}
+.feel button{font-size:30px;background:rgba(255,255,255,.25);border:none;border-radius:12px;padding:4px 10px}
+.feel button.on{background:#fff}
+.foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.foot a{color:var(--main);font-weight:700}
+.key .ans{display:inline}
+.ans{display:none;color:#1b7a3a;font-weight:700;font-size:15px;margin-left:6px}
+body.key .ans{display:inline}
+.wsent{border:3px solid #f6d6e4;border-radius:16px;padding:12px;margin:12px 0;background:linear-gradient(#fff,#fff5f9)}
+.wtop{display:flex;gap:12px;align-items:center}
+.wtop .wpic{font-size:56px;line-height:1;background:#fff;border-radius:14px;padding:6px 10px;border:2px solid #f6d6e4}
+.wtop .ww{font-size:26px;font-weight:800;color:#8a1346}
+.wtop .wm{font-size:16px}
+.wclues{background:#fffbea;border:2px dashed var(--accent);border-radius:12px;padding:6px 8px;margin:10px 0 6px;font-size:14px}
+.wclue{border:2px solid var(--accent);background:#fff;border-radius:999px;padding:4px 12px;margin:3px;font-size:16px;font-weight:700}
+.wclue.used{background:#fff1b8}
+.wchk{list-style:none;padding:0;margin:6px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+.wchk li{font-size:14px;background:#f1efe8;border-radius:999px;padding:3px 10px}
+.wchk li.ok{background:#e9f7ee;color:#1b7a3a;font-weight:700}
+.wdone{font-weight:800;color:#1b7a3a;margin-left:6px}
+@media print{
+ body{background:#fff;font-size:15px}
+ .tools,.say,.check,nav.parts,.btn,.feel,.foot{display:none!important}
+ section.card,header.top,.score{box-shadow:none}
+ header.top{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ section.card>h2,.chip,.legend span,.tl:after,.tl:before{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .why{display:none!important}
+}
+@media (max-width:560px){header.top h1{font-size:24px;margin-right:60px}header.top .big{font-size:44px}.row .t{min-width:0;flex-basis:100%}header.top .kicker{margin-right:56px;font-size:12px}section.card>h2 .hint{display:none}}
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:8px}.pillar{background:var(--soft);border-top:8px solid var(--main);border-radius:12px;padding:10px;text-align:center}.pillar .pi{font-size:34px}.pillar b{display:block;font-size:18px;color:var(--dark)}.pillar span{font-size:14px}.pyr{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:8px}.pyr div{color:#fff;text-align:center;padding:8px 10px;border-radius:8px;font-size:15px;-webkit-print-color-adjust:exact;print-color-adjust:exact}.pyr div b{display:block;font-size:17px}
+</style></head>
+<body data-slug="ch11-part4-spread-of-islam"><div class="wrap">
+<header class="top"><div class="big">🗺️</div><div class="kicker">Social Studies • Chapter 11: Islamic Civilization • Part 4 of 8</div><h1>The Spread of Islam</h1><div class="pages">📚 Textbook pages 380–381</div></header>
+<nav class="parts"><a href="index.html">🏠</a><a href="ch11-part1-early-arabia.html" class="">🐪 Part 1</a><a href="ch11-part2-muhammad.html" class="">🌙 Part 2</a><a href="ch11-part3-islams-teachings.html" class="">📖 Part 3</a><a href="ch11-part4-spread-of-islam.html" class="on">🗺️ Part 4</a><a href="ch11-part5-struggles-within-islam.html" class="">🏙️ Part 5</a><a href="ch11-part6-ottomans-and-moguls.html" class="">🕌 Part 6</a><a href="ch11-part7-trade-and-everyday-life.html" class="">🧺 Part 7</a><a href="ch11-part8-muslim-achievements.html" class="">🔭 Part 8</a></nav>
+<div class="namebar"><label>Name: <input id="nm"></label><label>Date: <input id="dt"></label><label style="flex:0 1 auto;min-width:150px">⏱ Time: <b id="clock" style="font-variant-numeric:tabular-nums">0:00</b></label></div>
+<div class="bigidea">💡 <b>Big Idea:</b> Arabs spread Islam through preaching, conquest, and trade. <button class="btn small ghost" data-say="Arabs spread Islam through preaching, conquest, and trade.">🔊</button></div>
+<section class="card"><h2 style="background:#e76f51"><span class="num">1</span>📖 The Story in Small Bites<span class="hint">Tap 🔊 to listen</span></h2><div class="body"><div class="tools"><button class="btn" id="readAll">🔊 Read all to me</button><button class="btn ghost" id="stop">⏹ Stop</button></div><div class="story"><div class="chunk"><button class="say" title="Read to me" data-say="The First Caliphs. After Muhammad died, his followers chose a caliph, or successor. The first was Abu Bakr, Muhammad’s father-in-law. The first four are called the Rightly Guided Caliphs because they followed Muhammad’s example.">🔊</button><div class="ic">👑</div><h3>The First Caliphs</h3><p>After Muhammad died, his followers chose a <b>caliph</b>, or successor. The first was <b>Abu Bakr</b>, Muhammad’s father-in-law. The first four are called the <b>Rightly Guided Caliphs</b> because they followed Muhammad’s example.</p></div><div class="chunk"><button class="say" title="Read to me" data-say="The Umayyads. The Umayyad caliphs ruled from A.D. 661 to 750. Their capital was Damascus, in Syria. The empire grew to include North Africa, Spain, and part of India.">🔊</button><div class="ic">🗺️</div><h3>The Umayyads</h3><p>The <b>Umayyad</b> caliphs ruled from A.D. 661 to 750. Their capital was <b>Damascus</b>, in Syria. The empire grew to include North Africa, Spain, and part of India.</p></div><div class="chunk"><button class="say" title="Read to me" data-say="Why Arabs Won. Arabs were skilled on horseback and with the sword, and their religion inspired them. They also let conquered people keep their own religion. Christians and Jews were called “People of the Book,” but non-Muslims paid a special tax.">🔊</button><div class="ic">🐎</div><h3>Why Arabs Won</h3><p>Arabs were skilled on horseback and with the sword, and their religion inspired them. They also let conquered people keep their own religion. Christians and Jews were called “People of the Book,” but non-Muslims paid a special tax.</p></div><div class="chunk"><button class="say" title="Read to me" data-say="Sharing Cultures. Many conquered people became Muslims and learned Arabic. In time, “Arab” came to mean a person who speaks Arabic, not just someone from Arabia.">🔊</button><div class="ic">🗣️</div><h3>Sharing Cultures</h3><p>Many conquered people became Muslims and learned Arabic. In time, “Arab” came to mean a person who speaks Arabic, not just someone from Arabia.</p></div><div class="chunk"><button class="say" title="Read to me" data-say="Preaching. A group called Sufis spent their time praying and teaching Islam. They won many followers across the empire.">🔊</button><div class="ic">🙏</div><h3>Preaching</h3><p>A group called <b>Sufis</b> spent their time praying and teaching Islam. They won many followers across the empire.</p></div><div class="chunk"><button class="say" title="Read to me" data-say="Trading. Arab merchants set up trading posts in Southeast Asia and taught Islam there. Today Indonesia has more Muslims than any other country. In the 1300s, Timbuktu in West Africa became a center of Muslim learning.">🔊</button><div class="ic">⛵</div><h3>Trading</h3><p>Arab merchants set up trading posts in Southeast Asia and taught Islam there. Today <b>Indonesia</b> has more Muslims than any other country. In the 1300s, <b>Timbuktu</b> in West Africa became a center of Muslim learning.</p></div></div><h3 style="margin:18px 0 0;color:var(--dark)">🕰️ Timeline</h3><div class="timeline"><div class="tl"><div class="d">A.D. 632</div><div class="e">Muhammad dies; Abu Bakr becomes caliph</div></div><div class="tl"><div class="d">632–661</div><div class="e">Rightly Guided Caliphs</div></div><div class="tl"><div class="d">A.D. 661</div><div class="e">Umayyads rule from Damascus</div></div><div class="tl"><div class="d">A.D. 750</div><div class="e">Umayyads overthrown</div></div><div class="tl"><div class="d">1300s</div><div class="e">Timbuktu, center of learning</div></div></div></div></section>
+<section class="card"><h2 style="background:#2a9d8f"><span class="num">2</span>🔤 Word Power Cards<span class="hint">Look • Listen • Say it 3 times</span></h2><div class="body"><div class="legend">Word parts: <span style="background:#3a86ff">prefix</span><span style="background:#2b9348">root</span><span style="background:#f77f00">suffix</span></div><div class="vocab"><div class="vcard"><button class="say" data-say="caliph. caliph means A leader of Muslims who came after Muhammad. For example: Abu Bakr was the first caliph.">🔊</button><div class="pic">👑</div><div class="w">caliph</div><div class="pr">say it: <i>KAY-lif</i></div><div class="chips"><span class="chip" style="background:#2b9348"><b>caliph</b>successor (Arabic khalifa)</span></div><div class="m"><b>Means:</b> A leader of Muslims who came after Muhammad.</div><div class="ex">“Abu Bakr was the first caliph.”</div></div><div class="vcard"><button class="say" data-say="successor. successor means A person who takes over a job after someone else. For example: Umar was Abu Bakr’s successor.">🔊</button><div class="pic">🔁</div><div class="w">successor</div><div class="pr">say it: <i>suk-SES-er</i></div><div class="chips"><span class="chip" style="background:#3a86ff"><b>suc</b>after / under</span><span class="chip" style="background:#2b9348"><b>cess</b>to go</span><span class="chip" style="background:#f77f00"><b>or</b>person who</span></div><div class="m"><b>Means:</b> A person who takes over a job after someone else.</div><div class="ex">“Umar was Abu Bakr’s successor.”</div></div><div class="vcard"><button class="say" data-say="conquest. conquest means Taking control of land by force. For example: Conquest made the Arab Empire huge.">🔊</button><div class="pic">⚔️</div><div class="w">conquest</div><div class="pr">say it: <i>KAHN-kwest</i></div><div class="chips"><span class="chip" style="background:#3a86ff"><b>con</b>completely</span><span class="chip" style="background:#2b9348"><b>quest</b>to seek / gain</span></div><div class="m"><b>Means:</b> Taking control of land by force.</div><div class="ex">“Conquest made the Arab Empire huge.”</div></div><div class="vcard"><button class="say" data-say="Sufi. Sufi means A Muslim who spends time praying and teaching Islam. For example: The Sufis won many followers.">🔊</button><div class="pic">🧘</div><div class="w">Sufi</div><div class="pr">say it: <i>SOO-fee</i></div><div class="chips"><span class="chip" style="background:#2b9348"><b>Sufi</b>wool (Arabic) — they wore simple wool robes</span></div><div class="m"><b>Means:</b> A Muslim who spends time praying and teaching Islam.</div><div class="ex">“The Sufis won many followers.”</div></div></div></div></section>
+<section class="card" data-graded="1"><h2 style="background:#8e5ad6"><span class="num">3</span>🕵️ Word Part Detective<span class="hint">Use the cards above</span></h2><div class="body"><div class="row"><span class="t">🧩 <span style="font-size:22px">cess</span> means…</span><select id="wp0" data-ans="to go"><option value="">— pick —</option><option>to seek / gain</option><option>to go</option><option>wool</option><option>person who</option></select><span class="ans">to go</span></div><div class="row"><span class="t">🧩 <span style="font-size:22px">or</span> means…</span><select id="wp1" data-ans="person who"><option value="">— pick —</option><option>to seek / gain</option><option>to go</option><option>person who</option><option>wool</option></select><span class="ans">person who</span></div><div class="row"><span class="t">🧩 <span style="font-size:22px">quest</span> means…</span><select id="wp2" data-ans="to seek / gain"><option value="">— pick —</option><option>person who</option><option>wool</option><option>to go</option><option>to seek / gain</option></select><span class="ans">to seek / gain</span></div><div class="row"><span class="t">🧩 <span style="font-size:22px">Sufi</span> means…</span><select id="wp3" data-ans="wool"><option value="">— pick —</option><option>person who</option><option>to go</option><option>to seek / gain</option><option>wool</option></select><span class="ans">wool</span></div><button class="btn check small">✔ Check</button><span class="result"></span></div></section>
+<section class="card" data-graded="1"><h2 style="background:#e9a23b"><span class="num">4</span>🔗 Cross-Reference Match<span class="hint">Match each name to its clue</span></h2><div class="body"><div class="row"><span class="t">Abu Bakr</span><select id="m0" data-ans="First caliph; spread Islam to all of Arabia"><option value="">— who/what is it? —</option><option>Muhammad’s cousin and son-in-law; reformed taxes</option><option>Organized a navy; shared the Quran text</option><option>Umayyad capital in Syria</option><option>West African center of Muslim learning</option><option>Spread Islam to Syria, Egypt, and Persia</option><option>First caliph; spread Islam to all of Arabia</option></select><span class="ans">First caliph; spread Islam to all of Arabia</span></div><div class="row"><span class="t">Umar</span><select id="m1" data-ans="Spread Islam to Syria, Egypt, and Persia"><option value="">— who/what is it? —</option><option>Organized a navy; shared the Quran text</option><option>Spread Islam to Syria, Egypt, and Persia</option><option>First caliph; spread Islam to all of Arabia</option><option>Muhammad’s cousin and son-in-law; reformed taxes</option><option>West African center of Muslim learning</option><option>Umayyad capital in Syria</option></select><span class="ans">Spread Islam to Syria, Egypt, and Persia</span></div><div class="row"><span class="t">Uthman</span><select id="m2" data-ans="Organized a navy; shared the Quran text"><option value="">— who/what is it? —</option><option>Spread Islam to Syria, Egypt, and Persia</option><option>Organized a navy; shared the Quran text</option><option>West African center of Muslim learning</option><option>First caliph; spread Islam to all of Arabia</option><option>Umayyad capital in Syria</option><option>Muhammad’s cousin and son-in-law; reformed taxes</option></select><span class="ans">Organized a navy; shared the Quran text</span></div><div class="row"><span class="t">Ali</span><select id="m3" data-ans="Muhammad’s cousin and son-in-law; reformed taxes"><option value="">— who/what is it? —</option><option>West African center of Muslim learning</option><option>Spread Islam to Syria, Egypt, and Persia</option><option>First caliph; spread Islam to all of Arabia</option><option>Organized a navy; shared the Quran text</option><option>Muhammad’s cousin and son-in-law; reformed taxes</option><option>Umayyad capital in Syria</option></select><span class="ans">Muhammad’s cousin and son-in-law; reformed taxes</span></div><div class="row"><span class="t">Damascus</span><select id="m4" data-ans="Umayyad capital in Syria"><option value="">— who/what is it? —</option><option>West African center of Muslim learning</option><option>Muhammad’s cousin and son-in-law; reformed taxes</option><option>First caliph; spread Islam to all of Arabia</option><option>Umayyad capital in Syria</option><option>Organized a navy; shared the Quran text</option><option>Spread Islam to Syria, Egypt, and Persia</option></select><span class="ans">Umayyad capital in Syria</span></div><div class="row"><span class="t">Timbuktu</span><select id="m5" data-ans="West African center of Muslim learning"><option value="">— who/what is it? —</option><option>Spread Islam to Syria, Egypt, and Persia</option><option>West African center of Muslim learning</option><option>First caliph; spread Islam to all of Arabia</option><option>Organized a navy; shared the Quran text</option><option>Umayyad capital in Syria</option><option>Muhammad’s cousin and son-in-law; reformed taxes</option></select><span class="ans">West African center of Muslim learning</span></div><button class="btn check small">✔ Check</button><span class="result"></span></div></section>
+<section class="card"><h2 style="background:#3a86ff"><span class="num">5</span>👍👎 True or False?<span class="hint">Tap your answer</span></h2><div class="body"><div class="row q-click tf" id="tf0" data-correct="0"><span class="q"><span class="mark"></span> A caliph is a successor to Muhammad. <span class="ans">TRUE</span><div class="choices"><button class="choice">👍 True</button><button class="choice">👎 False</button></div><div class="why">💡 Caliph = successor.</div></span></div><div class="row q-click tf" id="tf1" data-correct="0"><span class="q"><span class="mark"></span> Abu Bakr was the first caliph. <span class="ans">TRUE</span><div class="choices"><button class="choice">👍 True</button><button class="choice">👎 False</button></div><div class="why">💡 He was Muhammad’s father-in-law.</div></span></div><div class="row q-click tf" id="tf2" data-correct="1"><span class="q"><span class="mark"></span> The Umayyad capital was Baghdad. <span class="ans">FALSE</span><div class="choices"><button class="choice">👍 True</button><button class="choice">👎 False</button></div><div class="why">💡 It was Damascus, in Syria.</div></span></div><div class="row q-click tf" id="tf3" data-correct="1"><span class="q"><span class="mark"></span> Arabs forced every conquered person to become Muslim. <span class="ans">FALSE</span><div class="choices"><button class="choice">👍 True</button><button class="choice">👎 False</button></div><div class="why">💡 They let people keep their own religion, but non-Muslims paid a tax.</div></span></div><div class="row q-click tf" id="tf4" data-correct="0"><span class="q"><span class="mark"></span> Today, Indonesia has more Muslims than any other country. <span class="ans">TRUE</span><div class="choices"><button class="choice">👍 True</button><button class="choice">👎 False</button></div><div class="why">💡 Merchants brought Islam there long ago.</div></span></div></div></section>
+<section class="card"><h2 style="background:#d6336c"><span class="num">6</span>🅰️ Multiple Choice<span class="hint">Tap the best answer</span></h2><div class="body"><div class="row q-click" id="mc0" data-correct="1"><span class="q"><span class="mark"></span> <b>1.</b> What does “caliph” mean? <span class="ans">B</span><div class="choices"><button class="choice"><b>A.</b> Soldier</button><button class="choice"><b>B.</b> Successor</button><button class="choice"><b>C.</b> Merchant</button><button class="choice"><b>D.</b> Desert</button></div><div class="why">💡 The caliph came after Muhammad.</div></span></div><div class="row q-click" id="mc1" data-correct="1"><span class="q"><span class="mark"></span> <b>2.</b> Why were the first four caliphs called “Rightly Guided”? <span class="ans">B</span><div class="choices"><button class="choice"><b>A.</b> They had maps</button><button class="choice"><b>B.</b> They followed Muhammad’s example</button><button class="choice"><b>C.</b> They were very rich</button><button class="choice"><b>D.</b> They lived in Spain</button></div><div class="why">💡 They lived simply and treated people fairly.</div></span></div><div class="row q-click" id="mc2" data-correct="2"><span class="q"><span class="mark"></span> <b>3.</b> Which caliph organized a navy? <span class="ans">C</span><div class="choices"><button class="choice"><b>A.</b> Abu Bakr</button><button class="choice"><b>B.</b> Umar</button><button class="choice"><b>C.</b> Uthman</button><button class="choice"><b>D.</b> Ali</button></div><div class="why">💡 Uthman also built roads and bridges.</div></span></div><div class="row q-click" id="mc3" data-correct="0"><span class="q"><span class="mark"></span> <b>4.</b> What were three ways Islam spread? <span class="ans">A</span><div class="choices"><button class="choice"><b>A.</b> Preaching, conquest, and trade</button><button class="choice"><b>B.</b> Sports, music, and games</button><button class="choice"><b>C.</b> Mail, phones, and TV</button><button class="choice"><b>D.</b> Farming, fishing, and hunting</button></div><div class="why">💡 That is the main idea of this part!</div></span></div><div class="row q-click" id="mc4" data-correct="1"><span class="q"><span class="mark"></span> <b>5.</b> How did Islam reach Southeast Asia? <span class="ans">B</span><div class="choices"><button class="choice"><b>A.</b> By airplane</button><button class="choice"><b>B.</b> Merchants set up trading posts and taught Islam</button><button class="choice"><b>C.</b> The Romans brought it</button><button class="choice"><b>D.</b> A volcano</button></div><div class="why">💡 Trade spread ideas as well as goods.</div></span></div></div></section>
+<section class="card" data-graded="1"><h2 style="background:#2b9348"><span class="num">7</span>✏️ Fill in the Blanks<span class="hint">Each word is used once</span></h2><div class="body"><div class="bank"><b>Word Bank:</b> <span>caliph</span><span>Damascus</span><span>Sufis</span><span>Indonesia</span><span>Timbuktu</span></div><div class="row blank-line"><span class="q">1. Muhammad’s successor was called a <select id="fb0" data-ans="caliph"><option value="">_______</option><option>caliph</option><option>Damascus</option><option>Sufis</option><option>Indonesia</option><option>Timbuktu</option></select><span class="ans">caliph</span>.</span></div><div class="row blank-line"><span class="q">2. The Umayyads made <select id="fb1" data-ans="Damascus"><option value="">_______</option><option>caliph</option><option>Damascus</option><option>Sufis</option><option>Indonesia</option><option>Timbuktu</option></select><span class="ans">Damascus</span> their capital.</span></div><div class="row blank-line"><span class="q">3. A group called <select id="fb2" data-ans="Sufis"><option value="">_______</option><option>caliph</option><option>Damascus</option><option>Sufis</option><option>Indonesia</option><option>Timbuktu</option></select><span class="ans">Sufis</span> spent their time praying and teaching Islam.</span></div><div class="row blank-line"><span class="q">4. Today, <select id="fb3" data-ans="Indonesia"><option value="">_______</option><option>caliph</option><option>Damascus</option><option>Sufis</option><option>Indonesia</option><option>Timbuktu</option></select><span class="ans">Indonesia</span> has more Muslims than any other country.</span></div><div class="row blank-line"><span class="q">5. <select id="fb4" data-ans="Timbuktu"><option value="">_______</option><option>caliph</option><option>Damascus</option><option>Sufis</option><option>Indonesia</option><option>Timbuktu</option></select><span class="ans">Timbuktu</span> in West Africa became a center of Muslim learning.</span></div><button class="btn check small">✔ Check</button><span class="result"></span></div></section>
+<section class="card" data-graded="1"><h2 style="background:#6c757d"><span class="num">8</span>🪜 Put It in Order<span class="hint">Use the timeline for help</span></h2><div class="body"><p style="margin-top:0">Put these events in order from first (1) to last.</p><div class="row"><select id="o0" data-ans="2"><option value="">#</option><option>1</option><option>2</option><option>3</option><option>4</option></select><span class="q">The Umayyads begin ruling from Damascus</span><span class="ans">2</span></div><div class="row"><select id="o1" data-ans="4"><option value="">#</option><option>1</option><option>2</option><option>3</option><option>4</option></select><span class="q">Timbuktu becomes a center of learning</span><span class="ans">4</span></div><div class="row"><select id="o2" data-ans="1"><option value="">#</option><option>1</option><option>2</option><option>3</option><option>4</option></select><span class="q">Muhammad dies; Abu Bakr becomes caliph</span><span class="ans">1</span></div><div class="row"><select id="o3" data-ans="3"><option value="">#</option><option>1</option><option>2</option><option>3</option><option>4</option></select><span class="q">The Umayyads are overthrown</span><span class="ans">3</span></div><button class="btn check small">✔ Check</button><span class="result"></span></div></section>
+<section class="card"><h2 style="background:#f4a261"><span class="num">9</span>💬 Answer in Brief<span class="hint">1–2 sentences</span></h2><div class="body"><div style="margin-bottom:14px"><b>1. Give two reasons the Arabs were successful conquerors.</b><div class="tip">🎤 Tip: tap the microphone on your keyboard and say your answer out loud. One sentence is enough!</div><textarea id="sa0" placeholder="Arabs were successful because... and...">Arabs were successful because... and... </textarea></div><div style="margin-bottom:14px"><b>2. How did trade help spread Islam?</b><div class="tip">🎤 Tip: tap the microphone on your keyboard and say your answer out loud. One sentence is enough!</div><textarea id="sa1" placeholder="Merchants helped spread Islam by...">Merchants helped spread Islam by... </textarea></div></div></section>
+<section class="card" id="wsec"><h2 style="background:#c2185b"><span class="num">10</span>✍️ Write Sentences<span class="hint">One sentence for each word</span></h2><div class="body"><p class="tip">Look at the picture for each word. Tap a picture clue to add it, then finish the sentence in your own words. 🎤 Don’t feel like typing? Tap the microphone on your keyboard and <b>say</b> it.</p><div id="wlist"></div></div></section>
+<section class="card"><h2 style="background:#118ab2"><span class="num">11</span>🤩 Fun Facts<span class="hint">Did you know?</span></h2><div class="body"><div class="fun"><div class="fact"><div class="ic">🕌</div>The Great Mosque of Damascus, built by the Umayyads in the early 700s, is still used today.</div><div class="fact"><div class="ic">📜</div>Libraries in Timbuktu still hold thousands of old handwritten books.</div><div class="fact"><div class="ic">🏝️</div>Indonesia is made up of more than 17,000 islands!</div></div></div></section>
+<div class="score"><div>🏆 My Score</div><div class="pts" id="pts">? / ?</div><div class="stars" id="stars">☆☆☆☆☆</div><div id="timeSpent" style="font-size:17px;margin-top:4px"></div><div id="awayInfo" class="ans" style="color:#fff;font-size:15px;margin:0"></div><div id="msg">Answer everything, then tap the button!</div><div class="tools" style="justify-content:center;margin-top:10px"><button class="btn" id="scoreBtn" style="background:#fff;color:var(--dark)">⭐ Check my score</button></div><div style="margin-top:12px">How do I feel about this topic?</div><div class="feel"><button data-f="easy">😀</button><button data-f="ok">🙂</button><button data-f="hard">😕</button></div></div>
+<div class="tools"><button class="btn ghost" id="printBtn">🖨️ Print</button><button class="btn ghost" id="keyBtn">🔑 Parent: show/hide answers</button><button class="btn ghost" id="resetBtn">🔄 Start over</button></div>
+<div class="foot"><a href="ch11-part3-islams-teachings.html">← Part 3</a><a href="index.html">🏠 All worksheets</a><a href="ch11-part5-struggles-within-islam.html">Part 5 →</a></div>
+</div><script>
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const KEY='ss-ws-'+document.body.dataset.slug;
+// --- work timer: counts active time only (pauses when the page is hidden or after 3 idle minutes); kept on this device
+const TKEY=KEY+'-time';
+const fmtT=s=>{s=Math.max(0,Math.round(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+' hr ':'')+(h||m?m+' min ':'')+x+' sec';};
+const clockT=s=>{s=Math.max(0,Math.floor(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60,p=n=>(n<10?'0':'')+n;return h?h+':'+p(m)+':'+p(s%60):m+':'+p(x);};
+let tMs=0,tLast=Date.now(),tAct=Date.now();
+try{tMs=+(localStorage.getItem(TKEY)||0)||0}catch(e){}
+const tWake=()=>{tAct=Date.now()};
+['pointerdown','keydown','touchstart','scroll','input','wheel'].forEach(ev=>window.addEventListener(ev,tWake,{passive:true,capture:true}));
+let tLeft={n:0,ms:0},tHid=0;try{tLeft=JSON.parse(localStorage.getItem(TKEY+'-left')||'null')||tLeft}catch(e){}
+function showLeft(){const el=$('#awayInfo');if(el)el.textContent='👀 Parent note: left this page '+(tLeft.n?tLeft.n+' time'+(tLeft.n>1?'s':'')+' (away '+fmtT(tLeft.ms/1000)+' in total)':'0 times')+'.';}
+document.addEventListener('visibilitychange',()=>{const now=Date.now();tLast=now;if(document.hidden){if(!tHid)tHid=now;}else{tWake();if(tHid){tLeft.n++;tLeft.ms+=now-tHid;tHid=0;try{localStorage.setItem(TKEY+'-left',JSON.stringify(tLeft))}catch(e){}showLeft();}}});
+function tick(){const now=Date.now(),d=Math.min(now-tLast,2000);tLast=now;if(!document.hidden&&now-tAct<180000){tMs+=d;try{localStorage.setItem(TKEY,String(Math.round(tMs)))}catch(e){}}const c=$('#clock');if(c)c.textContent=clockT(tMs/1000);}
+setInterval(tick,1000);tick();
+let voice=null;
+function pickVoice(){const v=speechSynthesis.getVoices();voice=v.find(x=>/en-US/.test(x.lang)&&/Samantha|Google US|Aria|Jenny/.test(x.name))||v.find(x=>/^en/.test(x.lang))||null;}
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice;}
+function speak(t){if(!('speechSynthesis' in window))return alert('Read-aloud is not supported on this browser.');speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/\s+/g,' '));u.rate=.9;if(voice)u.voice=voice;speechSynthesis.speak(u);}
+function stopSpeak(){if('speechSynthesis' in window)speechSynthesis.cancel();}
+$$('[data-say]').forEach(b=>b.addEventListener('click',()=>speak(b.dataset.say)));
+$('#readAll')&&$('#readAll').addEventListener('click',()=>speak($$('.chunk').map(c=>c.querySelector('h3').textContent+'. '+c.querySelector('p').textContent).join(' ')));
+$('#stop')&&$('#stop').addEventListener('click',stopSpeak);
+
+// --- save / restore
+function save(){try{const d={};$$('select,textarea,input').forEach((el,i)=>{d[el.id||('i'+i)]=el.value});$$('.q-click').forEach(q=>{if(q.dataset.picked!==undefined)d['pick-'+q.id]=q.dataset.picked});d.feel=document.body.dataset.feel||'';localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}}
+function restore(){let d;try{d=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){}if(!d)return;$$('select,textarea,input').forEach((el,i)=>{const k=el.id||('i'+i);if(d[k]!==undefined)el.value=d[k]});$$('.q-click').forEach(q=>{const p=d['pick-'+q.id];if(p!==undefined&&p!=='')pick(q,+p,true)});if(d.feel)setFeel(d.feel);updateBank();}
+document.addEventListener('input',save);document.addEventListener('change',()=>{save();updateBank();});
+
+// --- click questions (TF / MC)
+function pick(q,i,quiet){if(q.dataset.picked!==undefined&&q.dataset.picked!=='')return;q.dataset.picked=i;const c=+q.dataset.correct;$$('.choice',q).forEach((b,j)=>{b.disabled=true;if(j===c)b.classList.add('ok');if(j===i&&i!==c)b.classList.add('bad')});$('.why',q).classList.add('show');$('.mark',q).textContent=i===c?'✅':'❌';if(!quiet){save();if(i===c)speak('Correct!');}}
+$$('.q-click').forEach(q=>$$('.choice',q).forEach((b,j)=>b.addEventListener('click',()=>pick(q,j))));
+
+// --- select questions
+function checkSelects(sec){let ok=0,n=0;$$('select[data-ans]',sec).forEach(s=>{n++;s.classList.remove('ok','bad');if(!s.value)return;if(s.value===s.dataset.ans){ok++;s.classList.add('ok')}else s.classList.add('bad')});const r=$('.result',sec);if(r)r.textContent=ok+' / '+n+' correct '+(ok===n?'🎉':'— try the red ones again!');return [ok,n];}
+$$('.check').forEach(b=>b.addEventListener('click',()=>checkSelects(b.closest('section'))));
+
+function updateBank(){$$('.bank').forEach(bank=>{const sec=bank.closest('section');const used=$$('select',sec).map(s=>s.value);$$('span',bank).forEach(sp=>sp.classList.toggle('used',used.includes(sp.textContent)))});}
+
+// --- score
+function score(){let ok=0,n=0;$$('section[data-graded]').forEach(sec=>{const[a,b]=checkSelects(sec);ok+=a;n+=b});$$('.q-click').forEach(q=>{n++;if(q.dataset.picked!==undefined&&q.dataset.picked!==''&&+q.dataset.picked===+q.dataset.correct)ok++});$$('.wsent').forEach(b=>{n++;if(b.dataset.ok==='1')ok++});const pct=n?ok/n:0;const stars=pct>=.9?5:pct>=.75?4:pct>=.6?3:pct>=.4?2:1;$('#pts').textContent=ok+' / '+n;$('#stars').textContent='⭐'.repeat(stars)+'☆'.repeat(5-stars);const msg=pct>=.9?'Amazing work, history hero!':pct>=.6?'Great job! Fix the red ones to get more stars.':'Good start! Re-read the story cards and try again.';$('#msg').textContent=msg;tick();$('#timeSpent').textContent='⏱ Time spent so far: '+fmtT(tMs/1000);speak(ok+' out of '+n+'. '+msg);}
+$('#scoreBtn').addEventListener('click',score);
+function setFeel(f){document.body.dataset.feel=f;$$('.feel button').forEach(b=>b.classList.toggle('on',b.dataset.f===f));}
+$$('.feel button').forEach(b=>b.addEventListener('click',()=>{setFeel(b.dataset.f);save()}));
+$('#keyBtn').addEventListener('click',()=>{document.body.classList.toggle('key')});
+$('#resetBtn').addEventListener('click',()=>{if(confirm('Clear all answers on this page?')){try{localStorage.removeItem(KEY);localStorage.removeItem(TKEY);localStorage.removeItem(TKEY+'-left')}catch(e){}tMs=0;location.reload()}});
+$('#printBtn').addEventListener('click',()=>window.print());
+
+// --- Write Sentences: one sentence per vocabulary word, with the word's picture and tap-in picture clues
+(function(){
+  const WR={"caliph": {"start": "The caliph", "clues": ["ruled", "Muhammad", "after", "empire"]}, "successor": {"start": "The successor", "clues": ["next", "leader", "take over", "job"]}, "conquest": {"start": "After the conquest,", "clues": ["army", "land", "control", "new"]}, "Sufi": {"start": "The Sufi", "clues": ["pray", "teach", "followers", "Islam"]}};
+  const list=$('#wlist');if(!list)return;
+  const stem=w=>{w=w.toLowerCase().replace(/[^a-z]/g,'');if(w.length>4&&/[ey]$/.test(w))w=w.slice(0,-1);return w;};
+  const toks=t=>String(t).toLowerCase().replace(/[’']/g,'').split(/[^a-z0-9]+/).filter(Boolean);
+  const uses=(t,w)=>{const tk=toks(t);return String(w).split(/\s+/).every(p=>{const s=stem(p);return tk.some(x=>x.indexOf(s)===0);});};
+  $$('.vcard').forEach((vc,i)=>{
+    const w=($('.w',vc)||{}).textContent||'',m=(($('.m',vc)||{}).textContent||'').replace(/^Means:\s*/,''),pic=($('.pic',vc)||{}).textContent||'✏️';
+    const d=WR[w]||{start:'',clues:[]};
+    const b=document.createElement('div');b.className='wsent';
+    b.innerHTML='<div class="wtop"><div class="wpic">'+pic+'</div><div><div class="ww">'+w+' <button class="btn small ghost" data-h>🔊</button><span class="wdone"></span></div><div class="wm">'+m+'</div></div></div>'+
+      (d.clues.length?'<div class="wclues">🧩 <b>Picture clues</b> (tap to add): '+d.clues.map((c,k)=>'<button class="wclue" data-c="'+k+'">'+c+'</button>').join('')+'</div>':'')+
+      (d.start?'<button class="btn small ghost" data-s>✏️ Help me start</button>':'')+
+      '<textarea id="ws'+i+'" placeholder="Write your own sentence with the word '+w+'…" style="margin-top:8px;min-height:70px"></textarea><ul class="wchk"></ul>';
+    list.appendChild(b);
+    const box=$('textarea',b);
+    const check=()=>{const t=box.value.trim(),cu=d.clues.filter(c=>uses(t,c)),n=toks(t).length;
+      const L=[[uses(t,w),'used the word'],[n>=6,'6+ words ('+n+')'],[cu.length>0,'about the picture'],[/^[A-Z]/.test(t),'capital letter'],[/[.!?]["”’)]?$/.test(t),'end mark']];
+      $('.wchk',b).innerHTML=L.map(x=>'<li class="'+(x[0]?'ok':'')+'">'+(x[0]?'✓ ':'')+x[1]+'</li>').join('');
+      const ok=L[0][0]&&L[1][0];b.dataset.ok=ok?'1':'';$('.wdone',b).textContent=ok?'✓ done':'';};
+    box.addEventListener('input',check);b._check=check;
+    $('[data-h]',b).addEventListener('click',()=>speak(w+'. '+m));
+    $$('[data-c]',b).forEach(btn=>btn.addEventListener('click',()=>{const c=d.clues[+btn.dataset.c];speak(c);btn.classList.add('used');
+      const s=box.selectionStart==null?box.value.length:box.selectionStart,a=box.value.slice(0,s),z=box.value.slice(s);
+      const ins=(a&&!/\s$/.test(a)?' ':'')+c+(/^\s/.test(z)?'':' ');box.value=a+ins+z;box.focus();try{box.setSelectionRange((a+ins).length,(a+ins).length)}catch(e){}check();save();}));
+    if(d.start)$('[data-s]',b).addEventListener('click',()=>{if(box.value.trim().toLowerCase().indexOf(d.start.toLowerCase())!==0)box.value=d.start+' '+box.value.trim();
+      box.value=box.value.replace(/\s*$/,' ');box.focus();try{box.setSelectionRange(box.value.length,box.value.length)}catch(e){}check();save();});
+  });
+  window.__wcheck=()=>$$('.wsent').forEach(b=>b._check&&b._check());
+})();
+restore();showLeft();window.__wcheck&&window.__wcheck();
+</script></body></html>
