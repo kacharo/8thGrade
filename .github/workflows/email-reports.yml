@@ -1,0 +1,39 @@
+# Emails every new progress report (any subject) as soon as it is saved to this repository.
+# Setup (once): Settings -> Secrets and variables -> Actions -> New repository secret
+#   MAIL_USERNAME  the Gmail address that sends the reports (e.g. you@gmail.com)
+#   MAIL_PASSWORD  a Gmail "app password" for that address (not your normal password)
+#   MAIL_TO        where reports go (optional; one or more addresses separated by commas;
+#                  if left out they go to MAIL_USERNAME)
+# Test it: Actions tab -> "Email progress reports" -> Run workflow (sends the newest report).
+name: Email progress reports
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**/answers/**'
+      - '**/reports/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  email:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Send report emails
+        run: python3 .github/scripts/email_reports.py
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+          REPO: ${{ github.repository }}
+          MAIL_USERNAME: ${{ secrets.MAIL_USERNAME }}
+          MAIL_PASSWORD: ${{ secrets.MAIL_PASSWORD }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+          MAIL_SERVER: ${{ secrets.MAIL_SERVER }}
+          MAIL_PORT: ${{ secrets.MAIL_PORT }}
