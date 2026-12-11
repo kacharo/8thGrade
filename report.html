@@ -2,9 +2,9 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Progress Report – All Subjects</title></head>
 <body><div class="rp" id="hub"><p>Loading the progress report…</p></div>
-<script src="shared.js?v=20261210b" data-home="index.html"></script>
+<script src="shared.js?v=20261211a" data-home="index.html"></script>
 <script src="Social-Study/chapters.js?v=20261210b"></script>
-<script src="Social-Study/progress.js?v=20261210b"></script>
+<script src="Social-Study/progress.js?v=20261211a"></script>
 <script>
 /* All-subjects progress report. Uses answers saved on this device and on GitHub (answers/ folders). */
 (function(){
@@ -74,15 +74,15 @@ function draw(note){
 /* GitHub: one call lists every saved file; then read the newest few submits of each activity */
 function remote(){
   var c=W.gh.cfg()||{owner:W.CONFIG.owner,repo:W.CONFIG.repo,branch:W.CONFIG.branch,token:''},hd={'Accept':'application/vnd.github+json'};if(c.token)hd.Authorization='Bearer '+c.token;
-  return fetch('https://api.github.com/repos/'+c.owner+'/'+c.repo+'/git/trees/'+encodeURIComponent(c.branch)+'?recursive=1',{headers:hd}).then(function(r){if(!r.ok)throw r.status;return r.json();}).then(function(j){
+  return fetch(W.gh.treeUrl(c),{headers:hd}).then(function(r){if(!r.ok)throw r.status;return r.json();}).then(function(j){
     var paths=(j.tree||[]).map(function(x){return x.path;}),have={},byDir={};
     paths.forEach(function(p){have[p]=1;var m=/^(.*?)([^\/]+)\/answers\/([^\/]+)\/([^\/]+)\.json$/.exec(p)||/^()([^\/]+)\/answers\/([^\/]+)\/([^\/]+)\.json$/.exec(p);if(!m)return;
       var subject=m[2],ex=m[3];(byDir[subject+'/'+ex]=byDir[subject+'/'+ex]||[]).push(p);});
     var jobs=[];
     Object.keys(byDir).forEach(function(g){var L=byDir[g].sort().reverse();COUNT[g]=L.length;L.slice(0,3).forEach(function(p){jobs.push(p);});});
     return Promise.all(jobs.map(function(p){
-      var url=c.token?'https://api.github.com/repos/'+c.owner+'/'+c.repo+'/contents/'+p.split('/').map(encodeURIComponent).join('/')+'?ref='+encodeURIComponent(c.branch):'https://raw.githubusercontent.com/'+c.owner+'/'+c.repo+'/'+c.branch+'/'+p.split('/').map(encodeURIComponent).join('/');
-      var h2=c.token?{Authorization:'Bearer '+c.token,Accept:'application/vnd.github.raw+json'}:{};
+      var url=W.gh.fileUrl(c,p);
+      var h2=(c.token&&!c.server)?{Authorization:'Bearer '+c.token,Accept:'application/vnd.github.raw+json'}:{};
       return fetch(url,{headers:h2}).then(function(r){return r.ok?r.json():null;}).then(function(x){var n=R.norm(x,'github',p);if(n){add(n);var hp=p.replace(/\.json$/,'.html');if(have[hp])HTMLPATH[n.subject+'/'+n.exercise+'/'+n.id]=hp;}}).catch(function(){});
     }));
   });

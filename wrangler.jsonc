@@ -1,0 +1,11 @@
+// Cloudflare settings for the raina-learning Worker.
+// "name" must stay the same as the Worker's name in the Cloudflare dashboard.
+{
+  "name": "raina-learning",
+  "main": "worker/index.js",
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS"
+  }
+}

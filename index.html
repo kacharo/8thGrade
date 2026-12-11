@@ -62,13 +62,15 @@
     <h3 style="margin:14px 0 6px">☁ Save answers to GitHub</h3>
     <p class="muted" id="ghstate"></p>
     <div class="banner"><b>Heads up:</b> if the repository is <b>public</b>, anyone on the internet can read the saved answers (names, scores). Use a <b>first name only</b>, or save answers to a <b>private</b> repository (change the repository name below).</div>
+    <div id="gh-fields">
     <p class="def">GitHub owner</p><input type="text" id="gh-o" autocapitalize="off" autocomplete="off">
     <p class="def">Repository name</p><input type="text" id="gh-r" autocapitalize="off" autocomplete="off">
     <p class="def">Branch</p><input type="text" id="gh-b" autocapitalize="off" autocomplete="off">
     <p class="def">Access token</p><input type="password" id="gh-t" autocomplete="new-password">
+    </div>
     <div class="row" style="margin-top:12px"><button class="b" id="gh-save">Save settings</button><button class="b alt" id="gh-test">Test connection</button><button class="b red hide" id="gh-off">Remove token</button></div>
     <div id="gh-msg" style="margin-top:10px"></div>
-    <details style="margin-top:12px"><summary><b>How do I get a token?</b></summary>
+    <details style="margin-top:12px" id="gh-help"><summary><b>How do I get a token?</b></summary>
       <ol class="def">
         <li>On GitHub open <b>Settings, Developer settings, Personal access tokens, Fine-grained tokens</b>, then <b>Generate new token</b>.</li>
         <li><b>Repository access:</b> Only select repositories, and pick the repository above.</li>
@@ -92,7 +94,7 @@
 </main>
 </div>
 
-<script src="shared.js?v=20261210b"></script>
+<script src="shared.js?v=20261211a"></script>
 <script>
 (function(){
 'use strict';
@@ -124,6 +126,10 @@ function drawHub(){
 
 /* ---- parent: GitHub ---- */
 function fillForm(){
+  var srv=W.gh.server;
+  ['#gh-fields','#gh-save','#gh-help'].forEach(function(id){$(id).classList.toggle('hide',srv);});
+  if(srv){$('#gh-off').classList.toggle('hide',!W.gh.raw().token);   // an old token saved on this device can still be removed
+    $('#ghstate').innerHTML='✓ On this website, answers are saved to <b>'+esc(W.CONFIG.owner)+'/'+esc(W.CONFIG.repo)+'</b> by the website itself. <b>Nothing to set up on this device</b> — it works on any iPad or computer. Tap <b>Test connection</b> to check.';return;}
   var raw=W.gh.raw(),c=W.CONFIG;
   $('#gh-o').value=raw.owner||c.owner;$('#gh-r').value=raw.repo||c.repo;$('#gh-b').value=raw.branch||c.branch;
   $('#gh-t').value='';$('#gh-t').placeholder=raw.token?'●●●●●●●● saved (leave empty to keep it)':'github_pat_…';
@@ -142,6 +148,10 @@ $('#gh-save').onclick=function(){
   W.store.set('gh',c);fillForm();msg('✓ Saved.','good');drawHub();
 };
 $('#gh-test').onclick=function(){
+  if(W.gh.server){msg('Checking…');W.gh.test(W.gh.cfg()).then(function(r){
+    if(!r.ok){msg('✗ '+esc(W.gh.msg(r)));return;}
+    if(r.push===false){msg('⚠ Connected, but the token in Cloudflare cannot write to the repository. It needs <b>Contents: Read and write</b>.');return;}
+    msg('✓ Connected. Answers from this device will be saved to <b>'+esc(r.owner)+'/'+esc(r.repo)+'</b>.'+(r.priv===false?'<br>⚠ <b>This repository is PUBLIC.</b> Anyone on the internet can read the saved answers.':''),r.priv===false?'banner':'good');});return;}
   var c=readForm();if(!c.owner||!c.repo||!c.token){msg('Please fill in the owner, repository and token.');return;}
   msg('Checking…');
   W.gh.test(c).then(function(r){

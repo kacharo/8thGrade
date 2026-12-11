@@ -1,0 +1,7 @@
+.git
+.github
+.DS_Store
+worker
+wrangler.jsonc
+.assetsignore
+node_modules

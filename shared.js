@@ -40,7 +40,7 @@ function sha256(ascii){
   return result;
 }
 
-var W=window.W={CONFIG:CONFIG,SUBJECTS:SUBJECTS,AUTH:AUTH,VERSION:'20261210b'};
+var W=window.W={CONFIG:CONFIG,SUBJECTS:SUBJECTS,AUTH:AUTH,VERSION:'20261211a'};
 var esc=W.esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
 
 /* ---- storage (browser) ---- */
@@ -112,9 +112,21 @@ W.dir=function(subjectKey){
 /* ---- GitHub ---- */
 function b64(t){return btoa(unescape(encodeURIComponent(t)));}
 W.gh={
+  // On the Cloudflare website (any https address that is not github.io) answers go through the website's own
+  // save service (/api/save), which keeps the GitHub token in Cloudflare. Nothing to set up on the device.
+  server:location.protocol==='https:'&&!/\.github\.io$/i.test(location.hostname),
   raw:function(){return W.store.get('gh',null)||{};},
-  cfg:function(){var c=W.gh.raw();if(!c.token)return null;return {owner:c.owner||CONFIG.owner,repo:c.repo||CONFIG.repo,branch:c.branch||CONFIG.branch,token:c.token};},
+  cfg:function(){
+    if(W.gh.server)return {server:true,owner:CONFIG.owner,repo:CONFIG.repo,branch:CONFIG.branch,token:''};
+    var c=W.gh.raw();if(!c.token)return null;return {owner:c.owner||CONFIG.owner,repo:c.repo||CONFIG.repo,branch:c.branch||CONFIG.branch,token:c.token};},
+  // where to read saved answers back from (the website's /api/read, or GitHub directly)
+  treeUrl:function(c){return c.server?'/api/read?tree=1':'https://api.github.com/repos/'+c.owner+'/'+c.repo+'/git/trees/'+encodeURIComponent(c.branch)+'?recursive=1';},
+  dirUrl:function(c,path){return c.server?'/api/read?path='+encodeURIComponent(path):'https://api.github.com/repos/'+c.owner+'/'+c.repo+'/contents/'+path.split('/').map(encodeURIComponent).join('/')+'?ref='+encodeURIComponent(c.branch);},
+  fileUrl:function(c,path){return c.server?'/api/read?raw=1&path='+encodeURIComponent(path):(c.token?'https://api.github.com/repos/'+c.owner+'/'+c.repo+'/contents/'+path.split('/').map(encodeURIComponent).join('/')+'?ref='+encodeURIComponent(c.branch):'https://raw.githubusercontent.com/'+c.owner+'/'+c.repo+'/'+c.branch+'/'+path.split('/').map(encodeURIComponent).join('/'));},
   msg:function(r){
+    if(r.status===503)return 'Saving is not switched on for this website yet. (Parent: add the GITHUB_TOKEN secret in Cloudflare.)';
+    if(r.status===-2)return 'This website’s save service is missing (the worker code was not deployed).';
+    if(r.status===400)return 'The website refused this file ('+(r.msg||'not allowed')+').';
     if(r.status===401)return 'GitHub did not accept the token (it may be expired or mistyped).';
     if(r.status===403)return 'The token is not allowed to write to this repository (it needs Contents: Read and write).';
     if(r.status===404)return 'Repository, branch or folder not found, or the token does not have access to it.';
@@ -123,6 +135,9 @@ W.gh={
     return 'GitHub said: '+(r.msg||('error '+r.status));
   },
   put:function(c,path,text){
+    if(c.server)return fetch('/api/save',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({path:path,text:text})})
+      .then(function(r){return r.json().then(function(j){return j.ok?{ok:true}:{ok:false,status:j.status||r.status,msg:j.msg||''};},function(){return {ok:false,status:-2};});})
+      .catch(function(){return {ok:false,status:0,msg:'offline'};});
     var url='https://api.github.com/repos/'+encodeURIComponent(c.owner)+'/'+encodeURIComponent(c.repo)+'/contents/'+path.split('/').map(encodeURIComponent).join('/');
     var body={message:'Add answers: '+path,content:b64(text),branch:c.branch};
     return fetch(url,{method:'PUT',headers:{'Authorization':'Bearer '+c.token,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','Content-Type':'application/json'},body:JSON.stringify(body)})
@@ -142,6 +157,7 @@ W.gh={
       return (html?W.gh.put(c,base+'.html',html):Promise.resolve({ok:true})).then(function(r2){if(!r2.ok)return r2;return W.gh.put(c,base+'.json',data);});});
   },
   test:function(c){
+    if(c.server)return fetch('/api/save',{cache:'no-store'}).then(function(r){return r.json().catch(function(){return {ok:false,status:-2};});}).catch(function(){return {ok:false,status:0,msg:'offline'};});
     return fetch('https://api.github.com/repos/'+encodeURIComponent(c.owner)+'/'+encodeURIComponent(c.repo),{headers:{'Authorization':'Bearer '+c.token,'Accept':'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'}})
       .then(function(r){
         if(!r.ok)return r.json().catch(function(){return {};}).then(function(j){return {ok:false,status:r.status,msg:j.message||''};});
