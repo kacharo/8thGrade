@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Writing - 8th Grade Learning Hub</title>
-<link rel="stylesheet" href="../shared.css?v=20261210a">
+<link rel="stylesheet" href="../shared.css?v=20261126a">
 <style>
 .scene{background:#fbfaf6;border:2px solid var(--line);border-radius:16px;padding:6px;margin:6px 0 10px}
 .scene svg{width:100%;height:auto;display:block;max-height:340px}
@@ -36,7 +36,7 @@
   <div class="card" id="words"></div>
   <div class="card" id="saved"></div>
 </main>
-<script src="../shared.js?v=20261210a" data-home="../index.html"></script>
+<script src="../shared.js?v=20261210b" data-home="../index.html"></script>
 <script src="../wordpics.js?v=20261120a"></script>
 <script src="../wordviz.js?v=20261125a"></script>
 <script src="words.js?v=20261124a"></script>
@@ -46,7 +46,7 @@
 var $=function(s){return document.querySelector(s);};
 function banner(h){var m=$('main'),d=document.createElement('div');d.className='banner';d.innerHTML=h;m.insertBefore(d,m.firstChild);}
 if(!window.W){banner('<b>The page could not load <code>shared.js</code>.</b> Upload <code>shared.js</code> to the main folder of the repository, then refresh this page.');return;}
-if(!(W.ui&&W.subs&&W.gh&&W.timer&&W.VERSION==='20261210a'))banner('<b>Some site files are out of date.</b> Upload the newest <code>shared.js</code> (main folder), then refresh this page.');
+if(!(W.ui&&W.subs&&W.gh&&W.timer&&W.VERSION==='20261126a'))banner('<b>Some site files are out of date.</b> Upload the newest <code>shared.js</code> (main folder), then refresh this page.');
 var SUBJECT='Writing',esc=W.esc,WORDS=window.WORDS||[];
 var stage=$('#stage');
 $('#xp').textContent='⭐ '+W.xp.get();
@@ -218,8 +218,8 @@ function finish(){
   if(mine.length)$('#all').onclick=function(){say(mine.map(function(d){return d.t;}).join(' '));};
   $('#sub').onclick=function(){
     $('#sub').disabled=true;
-    var when=new Date(),name=($('#nm').value||'').trim(),report=W.reportHtml(buildReport(name,when));
-    var fname='picture-sentences-answers_'+(name?name.replace(/[^A-Za-z0-9]+/g,'-')+'_':'')+stamp(when)+'.html';
+    var when=new Date(),name=($('#nm').value||'').trim(),report=buildReport(name,when);
+    var fname='picture-sentences-answers_'+(name?name.replace(/[^A-Za-z0-9]+/g,'-')+'_':'')+stamp(when)+'.txt';
     var rec={id:when.getTime(),when:when.toISOString(),name:name,pts:S.pts,max:S.max,pct:pct,file:fname,report:report,log:LOG.slice(),
       ghStatus:cfg?'pending':'none',subject:SUBJECT,exercise:'picture-sentences',title:'Picture sentences ('+S.list.map(function(v){return v.w;}).join(', ')+')',
       dir:W.dir(SUBJECT),secs:TIMER.secs(),parts:TIMER.parts(),leaves:TIMER.leaves()};
@@ -227,7 +227,7 @@ function finish(){
     W.xp.add(S.pts);$('#xp').textContent='⭐ '+W.xp.get();
     var starLine='⭐ <b>+'+S.pts+'</b> added to your stars.';
     function buttons(retry){return '<div class="row" style="margin-top:14px"><button class="b" id="back">&larr; Back to Writing</button>'+(retry?'<button class="b" id="retry">↻ Try sending again</button>':'')+'<button class="b alt" id="dl">⬇ Download</button></div>';}
-    function wire(){$('#back').onclick=home;$('#dl').onclick=function(){W.saveTextFile(report,fname);};if($('#retry'))$('#retry').onclick=send;}
+    function wire(){$('#back').onclick=home;$('#dl').onclick=function(){W.saveReport(report,fname);};if($('#retry'))$('#retry').onclick=send;}
     function send(){
       if(sending)return;sending=true;
       $('#after').innerHTML='<div class="banner">Sending your sentences to GitHub…</div>';
@@ -240,7 +240,7 @@ function finish(){
       });
     }
     if(cfg)send();
-    else{var ok=W.saveTextFile(report,fname);
+    else{var ok=W.saveReport(report,fname);
       $('#after').innerHTML='<div class="good" style="margin-top:14px">✓ Submitted!</div><p>'+starLine+'</p><p class="muted">GitHub saving is not set up, so your sentences were saved on this device'+(ok?' and a file was downloaded.':'.')+'</p>'+buttons(false);wire();}
   };
 }
