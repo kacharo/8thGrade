@@ -107,7 +107,7 @@ SSP.flush=function(done){
 // newest submissions of a part that are on GitHub (works from any device; the repository is public)
 SSP.remote=function(slug){
   var c=repoInfo(),hd={'Accept':'application/vnd.github+json'};if(c.token)hd.Authorization='Bearer '+c.token;
-  var url='https://api.github.com/repos/'+c.owner+'/'+c.repo+'/contents/'+folder().split('/').map(encodeURIComponent).join('/')+'/answers/'+encodeURIComponent(slug)+'?ref='+encodeURIComponent(c.branch);
+  var url=(W&&W.gh&&W.gh.dirUrl)?W.gh.dirUrl(c,folder()+'/answers/'+slug):'https://api.github.com/repos/'+c.owner+'/'+c.repo+'/contents/'+folder().split('/').map(encodeURIComponent).join('/')+'/answers/'+encodeURIComponent(slug)+'?ref='+encodeURIComponent(c.branch);
   return fetch(url,{headers:hd}).then(function(r){return r.ok?r.json():[];}).then(function(list){
     var js=(Array.isArray(list)?list:[]).filter(function(f){return /\.json$/.test(f.name);}).sort(function(a,b){return a.name<b.name?1:-1;}).slice(0,5);
     return Promise.all(js.map(function(f){return fetch(f.download_url).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;});}));
