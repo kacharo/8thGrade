@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Geography - 8th Grade Learning Hub</title>
-<link rel="stylesheet" href="../shared.css?v=20261210a">
+<link rel="stylesheet" href="../shared.css?v=20261126a">
 <style>
 #clock{font-weight:700;background:#e8f1fb;color:#1565c0;padding:4px 10px;border-radius:99px;font-size:15px;font-variant-numeric:tabular-nums}
 .games{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
@@ -75,8 +75,8 @@ svg.labels .lbl,.lbl.on{display:block}
   <div id="stage"></div>
   <div class="card" id="saved"></div>
 </main>
-<script src="../shared.js?v=20261210a" data-home="../index.html"></script>
-<script src="maps.js?v=20261210a"></script>
+<script src="../shared.js?v=20261210b" data-home="../index.html"></script>
+<script src="maps.js?v=20261126a"></script>
 <script>
 (function(){
 'use strict';
@@ -84,7 +84,7 @@ var $=function(s,r){return (r||document).querySelector(s);},$$=function(s,r){ret
 function banner(h){var m=$('main'),d=document.createElement('div');d.className='banner';d.innerHTML=h;m.insertBefore(d,m.firstChild);}
 if(!window.W){banner('<b>The page could not load <code>shared.js</code>.</b> Upload <code>shared.js</code> to the main folder of the repository, then refresh this page.');return;}
 if(!window.GEO){banner('<b>The map file is missing.</b> Upload <code>maps.js</code> to the <b>Geography</b> folder, then refresh this page.');return;}
-if(!(W.ui&&W.subs&&W.gh&&W.timer&&W.VERSION==='20261210a'))banner('<b>Some site files are out of date.</b> Upload the newest <code>shared.js</code> (main folder), then refresh this page.');
+if(!(W.ui&&W.subs&&W.gh&&W.timer&&W.VERSION==='20261126a'))banner('<b>Some site files are out of date.</b> Upload the newest <code>shared.js</code> (main folder), then refresh this page.');
 var SUBJECT='Geography',esc=W.esc,G=window.GEO,stage=$('#stage');
 $('#xp').textContent='⭐ '+W.xp.get();
 
@@ -349,7 +349,7 @@ function results(){
       'Time spent: '+W.fmtTime(secs)+' (active time only)','Left the page: '+(lv.length?lv.length+' time'+(lv.length>1?'s':'')+' (away '+W.fmtTime(away)+' in total)':'never'),
       (R.missed.length?'To practice: '+R.missed.join(', '):''),'','[OK] = right on the first try     [RETRY] = needed more than one try'];
     R.log.forEach(function(e){L.push('');L.push((e.first?'[OK]    ':'[RETRY] ')+e.q);L.push('        Her answers: '+e.tried.join('  >  '));L.push('        Correct answer: '+e.answer);});
-    var report=W.reportHtml(L.join('\n')+'\n'),fname=R.g.id+'-'+R.mode+'-answers_'+(name?name.replace(/[^A-Za-z0-9]+/g,'-')+'_':'')+stamp(when)+'.html';
+    var report=L.join('\n')+'\n',fname=R.g.id+'-'+R.mode+'-answers_'+(name?name.replace(/[^A-Za-z0-9]+/g,'-')+'_':'')+stamp(when)+'.txt';
     var rec={id:when.getTime(),when:when.toISOString(),name:name,pts:R.pts,max:R.max,pct:pct,file:fname,report:report,log:R.log.slice(),
       ghStatus:cfg?'pending':'none',subject:SUBJECT,exercise:R.g.id+'-'+R.mode,title:title,dir:W.dir(SUBJECT),secs:secs,parts:TIMER.parts(),leaves:lv};
     W.subs.add(rec);W.xp.add(R.pts);$('#xp').textContent='⭐ '+W.xp.get();
@@ -358,7 +358,7 @@ function results(){
       W.gh.saveRecord(rec).then(function(r){
         if(r.ok){W.subs.patch(rec.id,{ghStatus:'sent',ghErr:''});after.innerHTML='<div class="good" style="margin-top:10px">✓ Submitted! Saved to GitHub.</div>'+star;}
         else{W.subs.patch(rec.id,{ghStatus:'pending',ghErr:W.gh.msg(r)});after.innerHTML='<div class="banner">Saved on this device, but it did not reach GitHub yet.<br>'+esc(W.gh.msg(r))+'</div>'+star+'<button class="b" id="retry">↻ Try sending again</button>';$('#retry').onclick=send;}});}
-    if(cfg)send();else{var ok=W.saveTextFile(report,fname);after.innerHTML='<div class="good" style="margin-top:10px">✓ Submitted!</div>'+star+'<p class="muted">Saved on this device'+(ok?' and a file was downloaded.':'.')+'</p>';}
+    if(cfg)send();else{var ok=W.saveReport(report,fname);after.innerHTML='<div class="good" style="margin-top:10px">✓ Submitted!</div>'+star+'<p class="muted">Saved on this device'+(ok?' and a file was downloaded.':'.')+'</p>';}
   };
 }
 
