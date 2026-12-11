@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Progress Report – All Subjects</title></head>
+<body><div class="rp" id="hub"><p>Loading the progress report…</p></div>
+<script src="shared.js?v=20261210b" data-home="index.html"></script>
+<script src="Social-Study/chapters.js?v=20261210b"></script>
+<script src="Social-Study/progress.js?v=20261210b"></script>
+<script>
+/* All-subjects progress report. Uses answers saved on this device and on GitHub (answers/ folders). */
+(function(){
+'use strict';
+var R=W.report,esc=W.esc,root=document.getElementById('hub');
+document.head.insertAdjacentHTML('beforeend','<style>'+R.CSS+'.fil a{margin:2px}.need{background:#fff4e5;border-radius:12px;padding:8px 12px;margin-top:8px}.box table td:first-child{min-width:150px}</style>');
+var only=new URLSearchParams(location.search).get('s')||'';
+var DATA={};               // key -> record   (key = subject/exercise/time)
+var COUNT={};              // subject/exercise -> number of submits found on GitHub
+var HTMLPATH={};           // record key -> path of its HTML report on GitHub
+function add(n){if(!n||!n.subject||!n.exercise||!n.id)return;var k=n.subject+'/'+n.exercise+'/'+n.id;if(!DATA[k]||DATA[k].src!=='local')DATA[k]=n;}
+function stamp(d){var p=function(x){return (x<10?'0':'')+x;};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'_'+p(d.getHours())+p(d.getMinutes());}
+
+/* this device */
+W.subs.list().forEach(function(r){add(R.norm(r,'local'));});
+if(window.SSP){var a=SSP.local();Object.keys(a).forEach(function(k){a[k].forEach(function(r){add(R.norm(r,'local'));});});}
+
+function chapterOf(slug){var m=/^ch(\d+)-/.exec(slug);return m?m[1]:'';}
+function ssTitle(slug){var C=(window.SS_CHAPTERS||{})[chapterOf(slug)];if(C)for(var i=0;i<C.parts.length;i++)if(C.parts[i].slug===slug)return C.parts[i].icon+' Ch '+chapterOf(slug)+' Part '+(i+1)+': '+C.parts[i].title;return '';}
+
+function draw(note){
+  var groups={};Object.keys(DATA).forEach(function(k){var n=DATA[k],g=n.subject+'/'+n.exercise;(groups[g]=groups[g]||[]).push(n);});
+  Object.keys(groups).forEach(function(g){groups[g].sort(function(a,b){return b.id-a.id;});});
+  var subs=W.SUBJECTS.filter(function(s){return Object.keys(groups).some(function(g){return g.indexOf(s.key+'/')===0;});});
+  var shown=subs.filter(function(s){return !only||s.key===only;});
+  var name='',done=0,sum=0,time=0,last=0;
+  Object.keys(groups).forEach(function(g){if(only&&g.indexOf(only+'/')!==0)return;var L=groups[g];done++;sum+=L[0].pct||0;name=name||L[0].name;last=Math.max(last,L[0].id);L.forEach(function(n){time+=n.secs||0;});});
+  var h='<div class="row2 np fil"><a class="btn'+(only?' g':'')+'" href="?">All subjects</a>'+subs.map(function(s){return '<a class="btn'+(only===s.key?'':' g')+'" href="?s='+s.key+'">'+s.icon+' '+esc(s.label)+'</a>';}).join('')+'<a class="btn g" href="index.html">🏠 Home</a></div>';
+  h+=R.header('#1f2a44','Progress report • 8th Grade Learning Hub',only?R.subj(only).icon+' '+R.subj(only).label:'All subjects','👤 '+esc(name||'—')+' &nbsp;•&nbsp; 📅 Report made '+esc(new Date().toLocaleString()));
+  h+='<div class="tiles"><div class="tile"><div class="l">Activities done</div><div class="v">'+done+'</div></div>'+
+    '<div class="tile"><div class="l">Average score (latest tries)</div><div class="v" style="color:'+(done?R.pc(Math.round(sum/done)):'#999')+'">'+(done?Math.round(sum/done)+'%':'—')+'</div></div>'+
+    '<div class="tile"><div class="l">⏱ Total time</div><div class="v" style="font-size:17px">'+esc(W.fmtTime(time))+'</div></div>'+
+    '<div class="tile"><div class="l">Last activity</div><div class="v" style="font-size:17px">'+(last?esc(new Date(last).toLocaleDateString()):'—')+'</div></div></div>';
+  if(!shown.length)h+='<div class="box"><h2>Nothing yet</h2><p>No answers have been submitted yet. Finish an activity and press Submit.</p></div>';
+  shown.forEach(function(s){
+    var gs=Object.keys(groups).filter(function(g){return g.indexOf(s.key+'/')===0;}).sort(function(a,b){
+      if(s.key==='Social-Study')return a<b?-1:1;return groups[b][0].id-groups[a][0].id;});
+    var ss=0,secAgg={};
+    h+='<div class="box"><h2 style="color:'+s.color+'">'+s.icon+' '+esc(s.label)+'</h2><div style="overflow-x:auto"><table><tr><th>Activity</th><th>Latest</th><th style="width:24%">Score</th><th>Best</th><th>Tries</th><th>Time</th><th>Left</th></tr>';
+    gs.forEach(function(g){var L=groups[g],n=L[0],best=Math.max.apply(null,L.map(function(x){return x.pct||0;})),tries=Math.max(L.length,COUNT[g]||0);
+      var t=(s.key==='Social-Study'&&ssTitle(n.exercise))||n.title;
+      n.sections.forEach(function(x){var k=x.title.replace(/^[^A-Za-z]+/,'');secAgg[k]=secAgg[k]||[0,0];secAgg[k][0]+=x.ok;secAgg[k][1]+=x.max;});
+      h+='<tr><td><a href="#'+esc(g)+'">'+esc(t)+'</a></td><td>'+esc(new Date(n.id).toLocaleDateString())+'</td><td>'+R.bar(n.pct)+'<b style="color:'+R.pc(n.pct)+'">'+n.pct+'%</b> <span class="mut">('+n.pts+'/'+n.max+')</span></td><td>'+best+'%</td><td>'+tries+'</td><td>'+esc(W.fmtTime(n.secs))+'</td><td>'+n.leftN+'×</td></tr>';});
+    h+='</table></div>';
+    var weak=Object.keys(secAgg).filter(function(k){return secAgg[k][1]>=2&&R.pct(secAgg[k][0],secAgg[k][1])<70;});
+    h+='<div class="need">'+(weak.length?'💡 <b>Needs practice:</b> '+weak.map(function(k){return esc(k)+' ('+R.pct(secAgg[k][0],secAgg[k][1])+'%)';}).join(', '):'🎉 Every kind of question is at 70% or better here.')+'</div>';
+    if(s.key==='Social-Study'){var chs={};gs.forEach(function(g){var c=chapterOf(g.split('/')[1]);if(c)chs[c]=1;});
+      h+='<p class="np">📚 Chapter reports: '+Object.keys(chs).map(function(c){return '<a href="Social-Study/report.html?ch='+c+'">Chapter '+c+'</a>';}).join(' • ')+'</p>';}
+    h+='<h3 style="margin:16px 0 4px">Details</h3>';
+    gs.forEach(function(g){var L=groups[g],n=L[0],t=(s.key==='Social-Study'&&ssTitle(n.exercise))||n.title,hp=HTMLPATH[s.key+'/'+n.exercise+'/'+n.id];
+      h+='<details id="'+esc(g)+'"><summary>'+esc(t)+' — <span style="color:'+R.pc(n.pct)+'">'+n.pct+'%</span> <span class="mut">('+esc(new Date(n.id).toLocaleString())+')</span></summary><div>'+R.body(n)+
+        (L.length>1?'<p class="mut">Earlier tries: '+L.slice(1).map(function(x){return esc(new Date(x.id).toLocaleDateString())+' – '+x.pct+'%';}).join(' • ')+'</p>':'')+
+        '<p class="np"><button class="btn g" data-dl="'+esc(g)+'">⬇ This report (HTML)</button>'+(hp?' <a class="btn g" href="'+esc(hp)+'" target="_blank">Open saved copy</a>':'')+'</p></div></details>';});
+    h+='</div>';
+  });
+  h+='<div class="row2 np" style="margin-top:18px"><button class="btn" id="prt">🖨️ Print</button><button class="btn g" id="dlAll">⬇ Download this report (HTML)</button>'+(W.gh.cfg()?'<button class="btn g" id="ghAll">☁️ Save to GitHub (and email it)</button>':'')+'</div><p class="mut np" id="note">'+esc(note||'')+'</p>';
+  root.innerHTML=h;
+  root.querySelectorAll('[data-dl]').forEach(function(b){b.onclick=function(){var n=groups[b.dataset.dl][0];R.download(R.doc(n),n.exercise+'_'+stamp(new Date(n.id))+'.html');};});
+  var snap=function(){var c=root.cloneNode(true);c.querySelectorAll('.np').forEach(function(x){x.remove();});c.querySelectorAll('details').forEach(function(d){d.setAttribute('open','');});return R.page('Progress Report – '+(only?R.subj(only).label:'All subjects'),c.innerHTML);};
+  document.getElementById('prt').onclick=function(){root.querySelectorAll('details').forEach(function(d){d.open=true;});window.print();};
+  document.getElementById('dlAll').onclick=function(){R.download(snap(),'progress-report_'+(only||'all')+'_'+stamp(new Date())+'.html');};
+  var gb=document.getElementById('ghAll');if(gb)gb.onclick=function(){gb.disabled=true;var path='reports/progress-report_'+(only||'all')+'_'+stamp(new Date())+'.html';
+    W.gh.put(W.gh.cfg(),path,snap()).then(function(r){gb.disabled=false;document.getElementById('note').textContent=r.ok?'☁️ Saved to GitHub: '+path:'Not saved: '+W.gh.msg(r);});};
+  if(location.hash){var t=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t){t.open=true;t.scrollIntoView();}}
+}
+
+/* GitHub: one call lists every saved file; then read the newest few submits of each activity */
+function remote(){
+  var c=W.gh.cfg()||{owner:W.CONFIG.owner,repo:W.CONFIG.repo,branch:W.CONFIG.branch,token:''},hd={'Accept':'application/vnd.github+json'};if(c.token)hd.Authorization='Bearer '+c.token;
+  return fetch('https://api.github.com/repos/'+c.owner+'/'+c.repo+'/git/trees/'+encodeURIComponent(c.branch)+'?recursive=1',{headers:hd}).then(function(r){if(!r.ok)throw r.status;return r.json();}).then(function(j){
+    var paths=(j.tree||[]).map(function(x){return x.path;}),have={},byDir={};
+    paths.forEach(function(p){have[p]=1;var m=/^(.*?)([^\/]+)\/answers\/([^\/]+)\/([^\/]+)\.json$/.exec(p)||/^()([^\/]+)\/answers\/([^\/]+)\/([^\/]+)\.json$/.exec(p);if(!m)return;
+      var subject=m[2],ex=m[3];(byDir[subject+'/'+ex]=byDir[subject+'/'+ex]||[]).push(p);});
+    var jobs=[];
+    Object.keys(byDir).forEach(function(g){var L=byDir[g].sort().reverse();COUNT[g]=L.length;L.slice(0,3).forEach(function(p){jobs.push(p);});});
+    return Promise.all(jobs.map(function(p){
+      var url=c.token?'https://api.github.com/repos/'+c.owner+'/'+c.repo+'/contents/'+p.split('/').map(encodeURIComponent).join('/')+'?ref='+encodeURIComponent(c.branch):'https://raw.githubusercontent.com/'+c.owner+'/'+c.repo+'/'+c.branch+'/'+p.split('/').map(encodeURIComponent).join('/');
+      var h2=c.token?{Authorization:'Bearer '+c.token,Accept:'application/vnd.github.raw+json'}:{};
+      return fetch(url,{headers:h2}).then(function(r){return r.ok?r.json():null;}).then(function(x){var n=R.norm(x,'github',p);if(n){add(n);var hp=p.replace(/\.json$/,'.html');if(have[hp])HTMLPATH[n.subject+'/'+n.exercise+'/'+n.id]=hp;}}).catch(function(){});
+    }));
+  });
+}
+draw('Checking GitHub for answers sent from other devices…');
+remote().then(function(){draw('Includes answers saved on this device and on GitHub.');},function(e){draw('Showing answers saved on this device only (could not read GitHub'+(e?': '+e:'')+').');});
+})();
+</script></body></html>
