@@ -1,0 +1,330 @@
+{
+ "v": 1,
+ "id": 1797028434867,
+ "slug": "ch11-part1-early-arabia",
+ "chapter": 11,
+ "part": 1,
+ "title": "Daily Life in Early Arabia",
+ "pages": "372–374",
+ "name": "raina",
+ "date": "",
+ "when": "2026-12-11T22:33:54.867Z",
+ "pts": 9,
+ "max": 33,
+ "pct": 27,
+ "stars": 1,
+ "secs": 92,
+ "left": {
+  "n": 0,
+  "ms": 0
+ },
+ "feel": "",
+ "sections": [
+  {
+   "num": "3",
+   "title": "🕵️ Word Part Detective",
+   "items": [
+    {
+     "type": "pick",
+     "q": "🧩 oasis means… ____",
+     "a": "fertile spot",
+     "right": "fertile spot",
+     "ok": true
+    },
+    {
+     "type": "pick",
+     "q": "🧩 sheikh means… ____",
+     "a": "elder / old man",
+     "right": "elder / old man",
+     "ok": true
+    },
+    {
+     "type": "pick",
+     "q": "🧩 caravan means… ____",
+     "a": "elder / old man",
+     "right": "group of travelers",
+     "ok": false
+    },
+    {
+     "type": "pick",
+     "q": "🧩 Bedou means… ____",
+     "a": "group of travelers",
+     "right": "desert",
+     "ok": false
+    }
+   ],
+   "ok": 2,
+   "max": 4
+  },
+  {
+   "num": "4",
+   "title": "🔗 Cross-Reference Match",
+   "items": [
+    {
+     "type": "pick",
+     "q": "Makkah ____",
+     "a": "Largest, richest trade town in Arabia",
+     "right": "Largest, richest trade town in Arabia",
+     "ok": true
+    },
+    {
+     "type": "pick",
+     "q": "Kaaba ____",
+     "a": "The creator, most important god to Arabs",
+     "right": "Square holy building in Makkah",
+     "ok": false
+    },
+    {
+     "type": "pick",
+     "q": "Bedouins ____",
+     "a": "Desert herders who lived in tents",
+     "right": "Desert herders who lived in tents",
+     "ok": true
+    },
+    {
+     "type": "pick",
+     "q": "sheikh ____",
+     "a": "Green area fed by underground water",
+     "right": "Head of a tribe",
+     "ok": false
+    },
+    {
+     "type": "pick",
+     "q": "oasis ____",
+     "a": "Green area fed by underground water",
+     "right": "Green area fed by underground water",
+     "ok": true
+    },
+    {
+     "type": "pick",
+     "q": "Allah ____",
+     "a": "Square holy building in Makkah",
+     "right": "The creator, most important god to Arabs",
+     "ok": false
+    }
+   ],
+   "ok": 3,
+   "max": 6
+  },
+  {
+   "num": "5",
+   "title": "👍👎 True or False?",
+   "items": [
+    {
+     "type": "pick",
+     "q": "Desert covers most of the Arabian Peninsula.",
+     "a": "👍 True",
+     "right": "👍 True",
+     "ok": true
+    },
+    {
+     "type": "pick",
+     "q": "Bedouins ate meat every day.",
+     "a": "👍 True",
+     "right": "👎 False",
+     "ok": false
+    },
+    {
+     "type": "pick",
+     "q": "Merchants traveled in caravans to stay safe.",
+     "a": "👍 True",
+     "right": "👍 True",
+     "ok": true
+    },
+    {
+     "type": "pick",
+     "q": "Makkah was a small, poor village.",
+     "a": "👍 True",
+     "right": "👎 False",
+     "ok": false
+    },
+    {
+     "type": "pick",
+     "q": "The Kaaba stood in the middle of Makkah.",
+     "a": "👍 True",
+     "right": "👍 True",
+     "ok": true
+    }
+   ],
+   "ok": 3,
+   "max": 5
+  },
+  {
+   "num": "6",
+   "title": "🅰️ Multiple Choice",
+   "items": [
+    {
+     "type": "pick",
+     "q": "1. What is an oasis?",
+     "a": "A. A sandstorm",
+     "right": "B. A green area fed by underground water",
+     "ok": false
+    },
+    {
+     "type": "pick",
+     "q": "2. Why did merchants travel in caravans?",
+     "a": "A. To race camels",
+     "right": "B. To stay safe from attacks",
+     "ok": false
+    },
+    {
+     "type": "pick",
+     "q": "3. Who led an Arab tribe?",
+     "a": "A. A pilgrim",
+     "right": "C. A sheikh",
+     "ok": false
+    },
+    {
+     "type": "pick",
+     "q": "4. Why was Makkah so important?",
+     "a": "A. It had the biggest river",
+     "right": "C. It was a trade crossroads and a religious site",
+     "ok": false
+    },
+    {
+     "type": "pick",
+     "q": "5. Where did Bedouins water their animals?",
+     "a": "A. At oases",
+     "right": "A. At oases",
+     "ok": true
+    }
+   ],
+   "ok": 1,
+   "max": 5
+  },
+  {
+   "num": "7",
+   "title": "✏️ Fill in the Blanks",
+   "items": [
+    {
+     "type": "pick",
+     "q": "1. In the desert, water is found only at ____ .",
+     "a": "Bedouins",
+     "right": "oases",
+     "ok": false
+    },
+    {
+     "type": "pick",
+     "q": "2. The head of a tribe was called a ____ .",
+     "a": "caravan",
+     "right": "sheikh",
+     "ok": false
+    },
+    {
+     "type": "pick",
+     "q": "3. Desert herders called ____ lived in tents.",
+     "a": "caravan",
+     "right": "Bedouins",
+     "ok": false
+    },
+    {
+     "type": "pick",
+     "q": "4. A ____ is a group of traveling merchants and animals.",
+     "a": "sheikh",
+     "right": "caravan",
+     "ok": false
+    },
+    {
+     "type": "pick",
+     "q": "5. The ____ was a square building in the middle of Makkah.",
+     "a": "sheikh",
+     "right": "Kaaba",
+     "ok": false
+    }
+   ],
+   "ok": 0,
+   "max": 5
+  },
+  {
+   "num": "8",
+   "title": "🪜 Put It in Order",
+   "items": [
+    {
+     "type": "pick",
+     "q": "____ Makkah surrenders to Muhammad",
+     "a": "1",
+     "right": "4",
+     "ok": false
+    },
+    {
+     "type": "pick",
+     "q": "____ Arab merchants lead India–Mediterranean trade (A.D. 500)",
+     "a": "2",
+     "right": "1",
+     "ok": false
+    },
+    {
+     "type": "pick",
+     "q": "____ Muhammad is born in Makkah",
+     "a": "3",
+     "right": "2",
+     "ok": false
+    },
+    {
+     "type": "pick",
+     "q": "____ Muhammad’s prophetic call",
+     "a": "4",
+     "right": "3",
+     "ok": false
+    }
+   ],
+   "ok": 0,
+   "max": 4
+  },
+  {
+   "num": "9",
+   "title": "💬 Answer in Brief",
+   "items": [
+    {
+     "type": "text",
+     "q": "1. How did the desert shape the way Bedouins lived?",
+     "a": "Because water was hard to find, Bedouins... gfyfjhgjjkkjkjgkjhjk",
+     "ok": null
+    },
+    {
+     "type": "text",
+     "q": "2. Why do you think Makkah became so rich?",
+     "a": "Makkah became rich because... kjkjjbgjj",
+     "ok": null
+    }
+   ],
+   "ok": 0,
+   "max": 0,
+   "written": 2
+  },
+  {
+   "num": "10",
+   "title": "✍️ Write Sentences",
+   "items": [
+    {
+     "type": "write",
+     "q": "Sentence with “oasis”",
+     "a": "palm trees ig water camels desert ",
+     "ok": false
+    },
+    {
+     "type": "write",
+     "q": "Sentence with “sheikh”",
+     "a": "tribe leader loyal decide ",
+     "ok": false
+    },
+    {
+     "type": "write",
+     "q": "Sentence with “caravan”",
+     "a": "camels merchants desert safe ",
+     "ok": false
+    },
+    {
+     "type": "write",
+     "q": "Sentence with “Bedouin”",
+     "a": "tent herd goats oasis ",
+     "ok": false
+    }
+   ],
+   "ok": 0,
+   "max": 4
+  }
+ ],
+ "file": "ch11-part1-early-arabia_raina_2026-12-11_1733",
+ "gh": "pending"
+}
