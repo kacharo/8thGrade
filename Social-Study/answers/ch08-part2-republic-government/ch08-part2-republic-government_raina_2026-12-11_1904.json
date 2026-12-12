@@ -1,0 +1,342 @@
+{
+ "v": 1,
+ "id": 1797033873068,
+ "slug": "ch08-part2-republic-government",
+ "chapter": 8,
+ "part": 2,
+ "title": "The Roman Republic: Who's in Charge?",
+ "pages": "268–273",
+ "name": "raina",
+ "date": "",
+ "when": "2026-12-12T00:04:33.068Z",
+ "pts": 0,
+ "max": 35,
+ "pct": 0,
+ "stars": 1,
+ "secs": 71,
+ "left": {
+  "n": 1,
+  "ms": 750660
+ },
+ "feel": "",
+ "sections": [
+  {
+   "num": "3",
+   "title": "🕵️ Word Part Detective",
+   "items": [
+    {
+     "type": "pick",
+     "q": "🧩 patr means… ____",
+     "a": "",
+     "right": "father",
+     "ok": false
+    },
+    {
+     "type": "pick",
+     "q": "🧩 dict means… ____",
+     "a": "",
+     "right": "to say",
+     "ok": false
+    },
+    {
+     "type": "pick",
+     "q": "🧩 con means… ____",
+     "a": "",
+     "right": "together",
+     "ok": false
+    },
+    {
+     "type": "pick",
+     "q": "🧩 tor / ator means… ____",
+     "a": "",
+     "right": "one who",
+     "ok": false
+    },
+    {
+     "type": "pick",
+     "q": "🧩 prae means… ____",
+     "a": "",
+     "right": "before / ahead",
+     "ok": false
+    }
+   ],
+   "ok": 0,
+   "max": 5
+  },
+  {
+   "num": "4",
+   "title": "🔗 Cross-Reference Match",
+   "items": [
+    {
+     "type": "pick",
+     "q": "patrician ____",
+     "a": "",
+     "right": "Rich landowner, ruling class",
+     "ok": false
+    },
+    {
+     "type": "pick",
+     "q": "plebeian ____",
+     "a": "",
+     "right": "Regular citizen like a farmer",
+     "ok": false
+    },
+    {
+     "type": "pick",
+     "q": "consul ____",
+     "a": "",
+     "right": "One of two top leaders",
+     "ok": false
+    },
+    {
+     "type": "pick",
+     "q": "veto ____",
+     "a": "",
+     "right": "'I forbid' — to reject",
+     "ok": false
+    },
+    {
+     "type": "pick",
+     "q": "praetor ____",
+     "a": "",
+     "right": "Roman judge",
+     "ok": false
+    },
+    {
+     "type": "pick",
+     "q": "Twelve Tables ____",
+     "a": "",
+     "right": "Rome's first written laws",
+     "ok": false
+    }
+   ],
+   "ok": 0,
+   "max": 6
+  },
+  {
+   "num": "5",
+   "title": "👍👎 True or False?",
+   "items": [
+    {
+     "type": "pick",
+     "q": "Rome had one consul who ruled for life.",
+     "a": "",
+     "right": "👎 False",
+     "ok": false
+    },
+    {
+     "type": "pick",
+     "q": "The Senate had 300 patrician men.",
+     "a": "",
+     "right": "👍 True",
+     "ok": false
+    },
+    {
+     "type": "pick",
+     "q": "Plebeians went on strike to get more power.",
+     "a": "",
+     "right": "👍 True",
+     "ok": false
+    },
+    {
+     "type": "pick",
+     "q": "A Roman dictator could rule for as long as he wanted.",
+     "a": "",
+     "right": "👎 False",
+     "ok": false
+    },
+    {
+     "type": "pick",
+     "q": "The Twelve Tables meant the laws applied to everyone.",
+     "a": "",
+     "right": "👍 True",
+     "ok": false
+    }
+   ],
+   "ok": 0,
+   "max": 5
+  },
+  {
+   "num": "6",
+   "title": "🅰️ Multiple Choice",
+   "items": [
+    {
+     "type": "pick",
+     "q": "1. Who were the patricians?",
+     "a": "",
+     "right": "B. Rich landowners",
+     "ok": false
+    },
+    {
+     "type": "pick",
+     "q": "2. What does 'veto' mean in Latin?",
+     "a": "",
+     "right": "B. I forbid",
+     "ok": false
+    },
+    {
+     "type": "pick",
+     "q": "3. Why is Cincinnatus a hero?",
+     "a": "",
+     "right": "B. He gave up power and went home",
+     "ok": false
+    },
+    {
+     "type": "pick",
+     "q": "4. What were the Twelve Tables?",
+     "a": "",
+     "right": "B. Rome's first written laws",
+     "ok": false
+    }
+   ],
+   "ok": 0,
+   "max": 4
+  },
+  {
+   "num": "7",
+   "title": "✏️ Fill in the Blanks",
+   "items": [
+    {
+     "type": "pick",
+     "q": "1. Rome had two ____ who led the government.",
+     "a": "",
+     "right": "consuls",
+     "ok": false
+    },
+    {
+     "type": "pick",
+     "q": "2. The ____ had 300 patrician members.",
+     "a": "",
+     "right": "Senate",
+     "ok": false
+    },
+    {
+     "type": "pick",
+     "q": "3. Farmers and workers were called ____ .",
+     "a": "",
+     "right": "plebeians",
+     "ok": false
+    },
+    {
+     "type": "pick",
+     "q": "4. In an emergency, Rome chose a ____ .",
+     "a": "",
+     "right": "dictator",
+     "ok": false
+    },
+    {
+     "type": "pick",
+     "q": "5. Rome's first written laws were the ____ .",
+     "a": "",
+     "right": "Twelve Tables",
+     "ok": false
+    }
+   ],
+   "ok": 0,
+   "max": 5
+  },
+  {
+   "num": "8",
+   "title": "🪜 Put It in Order",
+   "items": [
+    {
+     "type": "pick",
+     "q": "____ Cincinnatus saves Rome and goes back to his farm",
+     "a": "",
+     "right": "3",
+     "ok": false
+    },
+    {
+     "type": "pick",
+     "q": "____ Romans throw out the last king and start a republic",
+     "a": "",
+     "right": "1",
+     "ok": false
+    },
+    {
+     "type": "pick",
+     "q": "____ Rome writes the Twelve Tables",
+     "a": "",
+     "right": "4",
+     "ok": false
+    },
+    {
+     "type": "pick",
+     "q": "____ Plebeians go on strike for more power",
+     "a": "",
+     "right": "2",
+     "ok": false
+    }
+   ],
+   "ok": 0,
+   "max": 4
+  },
+  {
+   "num": "9",
+   "title": "💬 Answer in Brief",
+   "items": [
+    {
+     "type": "text",
+     "q": "1. Why did Rome have TWO consuls instead of one?",
+     "a": "",
+     "ok": null
+    },
+    {
+     "type": "text",
+     "q": "2. How is the rule of law fair to everyone?",
+     "a": "",
+     "ok": null
+    }
+   ],
+   "ok": 0,
+   "max": 0,
+   "written": 0
+  },
+  {
+   "num": "10",
+   "title": "✍️ Write Sentences",
+   "items": [
+    {
+     "type": "write",
+     "q": "Sentence with “patrician”",
+     "a": "",
+     "ok": false
+    },
+    {
+     "type": "write",
+     "q": "Sentence with “plebeian”",
+     "a": "",
+     "ok": false
+    },
+    {
+     "type": "write",
+     "q": "Sentence with “consul”",
+     "a": "",
+     "ok": false
+    },
+    {
+     "type": "write",
+     "q": "Sentence with “veto”",
+     "a": "",
+     "ok": false
+    },
+    {
+     "type": "write",
+     "q": "Sentence with “praetor”",
+     "a": "",
+     "ok": false
+    },
+    {
+     "type": "write",
+     "q": "Sentence with “dictator”",
+     "a": "",
+     "ok": false
+    }
+   ],
+   "ok": 0,
+   "max": 6
+  }
+ ],
+ "file": "ch08-part2-republic-government_raina_2026-12-11_1904",
+ "gh": "pending"
+}
